@@ -5,11 +5,20 @@
     min-height: 100vh;
 }
 
+.dashboard-header {
+    margin-bottom: 25px;
+}
+
 .dashboard-title {
     font-size: 30px;
     font-weight: bold;
     color: #0f172a;
-    margin-bottom: 25px;
+    margin: 0;
+}
+
+.dashboard-header p {
+    color: #64748b;
+    margin-top: 8px;
 }
 
 .dashboard-cards {
@@ -32,6 +41,7 @@
 
 .dashboard-card p {
     font-size: 15px;
+    margin: 0;
 }
 
 .dashboard-card h3 {
@@ -69,7 +79,7 @@
 
 .recent-activity h3 {
     font-size: 20px;
-    margin-bottom: 20px;
+    margin: 0 0 15px;
     color: #0f172a;
 }
 
@@ -79,22 +89,33 @@
     border-bottom: 1px solid #e2e8f0;
 }
 
+/* Tablet */
 @media (max-width: 900px) {
     .dashboard-cards {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/* Mobile */
 @media (max-width: 550px) {
     .dashboard {
         padding: 15px;
     }
 
-    .dashboard-cards {
-        grid-template-columns: 1fr;
-    }
-
     .dashboard-title {
         font-size: 24px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .recent-activity {
+        padding: 18px;
     }
 }

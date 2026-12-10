@@ -11,9 +11,12 @@ function Dashboard({
     return (
         <div className="dashboard">
 
-            <h2 className="dashboard-title">
-                Dashboard Overview
-            </h2>
+            <div className="dashboard-header">
+                <h2 className="dashboard-title">
+                    Dashboard Overview
+                </h2>
+                <p>Welcome to your School Management Dashboard</p>
+            </div>
 
             <div className="dashboard-cards">
 
@@ -42,14 +45,12 @@ function Dashboard({
             </div>
 
             <div className="recent-activity">
-
                 <h3>📌 Recent Activity</h3>
 
                 <p>🔵 Principal: Dr. Suchi Sharma</p>
                 <p>🟢 Class 10th: 10 Students Loaded</p>
                 <p>🟡 Fees: 5 Paid | 5 Pending</p>
                 <p>🟣 Monthly Payroll: ₹90,000</p>
-
             </div>
 
         </div>
