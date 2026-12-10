@@ -1,0 +1,100 @@
+
+.dashboard {
+    padding: 25px;
+    background: #f1f5f9;
+    min-height: 100vh;
+}
+
+.dashboard-title {
+    font-size: 30px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 25px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    padding: 22px;
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card p {
+    font-size: 15px;
+}
+
+.dashboard-card h3 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.dashboard-card span {
+    font-size: 12px;
+}
+
+.student-card {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.staff-card {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.present-card {
+    background: linear-gradient(135deg, #eab308, #ca8a04);
+}
+
+.absent-card {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.recent-activity {
+    margin-top: 28px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.recent-activity h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.recent-activity p {
+    padding: 12px 0;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard {
+        padding: 15px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-title {
+        font-size: 24px;
+    }
+}
