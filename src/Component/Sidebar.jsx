@@ -1,21 +1,20 @@
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
 
 function Sidebar({ onLogout }) {
     return (
         <aside className="sidebar">
-
             <div>
                 <h2 className="sidebar-logo">🎓 EduCRM</h2>
 
                 <nav className="sidebar-links">
-                    <Link to="/">📊 Dashboard</Link>
-                    <Link to="/staff">👨‍🏫 Staff</Link>
-                    <Link to="/students">👨‍🎓 Student</Link>
-                    <Link to="/fees">💰 Fees</Link>
-                    <Link to="/reports">📈 Reports</Link>
+                    <NavLink to="/" end>📊 Dashboard</NavLink>
+                    <NavLink to="/staff">👨‍🏫 Staff</NavLink>
+                    <NavLink to="/students">👨‍🎓 Student</NavLink>
+                    <NavLink to="/fees">💰 Fees</NavLink>
+                    <NavLink to="/reports">📈 Reports</NavLink>
                 </nav>
             </div>
 
@@ -25,11 +24,8 @@ function Sidebar({ onLogout }) {
                     <h4>⚡ Anuj Rana</h4>
                 </div>
 
-                <button onClick={onLogout}>
-                    Log Out
-                </button>
+                <button onClick={onLogout}>Log Out</button>
             </div>
-
         </aside>
     );
 }
