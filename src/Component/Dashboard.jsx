@@ -3,7 +3,7 @@ import React from "react";
 function Dashboard({ totalStudent = 10, totatalStaff = 3, presentCount = 0, absentCount = 10 }) {
     return (
         <div className="p-4" >
-            <h2 ></h2>
+            <h2 >style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: "34px", }} Dashboard Overview</h2>
 
             <div style={{ marginTop: "20px" }} className="grid grid-cols-2  md:grid-cols-4 gap-4">
                 <div className="bg-blue-600 text-white p-4 rounded shadow">
