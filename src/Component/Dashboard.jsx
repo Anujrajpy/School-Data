@@ -1,4 +1,5 @@
 import React from "react";
+import './Dashboard.css'
 
 function Dashboard({ totalStudent = 10, totatalStaff = 3, presentCount = 0, absentCount = 10 }) {
     return (
