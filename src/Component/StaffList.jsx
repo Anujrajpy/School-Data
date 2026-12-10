@@ -53,17 +53,17 @@ function StaffList() {
 
       <div style={{ background: "", border: "10px solid #374151", borderRadius: "12px", padding: "16px 20px", marginBottom: "24px" }}>
 
-        <h1 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: "40px", fontWeight: "bold", color: "", margin: "0 0 8px 0",marginLeft:"30px", }}>
-         👑 Principal: {principal.name}
+        <h1 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: "40px", fontWeight: "bold", color: "", margin: "0 0 8px 0", marginLeft: "30px", }}>
+          👑 Principal: {principal.name}
         </h1>
 
-        <div style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", display: "flex", gap: "20px", fontSize: "16px", color: "#d1d5db",marginLeft:"40px", }}>
+        <div style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", display: "flex", gap: "20px", fontSize: "16px", color: "#d1d5db", marginLeft: "40px", }}>
 
           <p style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", margin: "0" }}>Qualification:
-            
-             <span style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", color: "#ffffff", fontWeight: "bold" }}>{principal.qualification}</span>
-             
-             </p>
+
+            <span style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", color: "#ffffff", fontWeight: "bold" }}>{principal.qualification}</span>
+
+          </p>
 
           <p style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", margin: "0" }}>Experience: <span style={{ color: "#ffffff", fontWeight: "bold" }}>{principal.experience}</span></p>
 
@@ -118,7 +118,7 @@ function StaffList() {
             <td className="p-3">{teacher.name}</td>
             <td className="p-3">{teacher.subject}</td>
             <td className="p-3">
-              
+
               <button style={{ background: "#eab308", color: "black", padding: "4px 8px", borderRadius: "4px", border: "none", cursor: "pointer", fontSize: "11px", fontWeight: "bold", marginRight: "14px" }}
                 onClick={() => {
                   setAdd(teacher.name);

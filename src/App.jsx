@@ -2,7 +2,6 @@ import { Routes, Route, Link, } from "react-router-dom";
 import { useState } from "react"
 import "./App.css";
 
-
 import StaffList from "./Component/StaffList";
 import Student from "./Component/Student";
 import Login from "./Component/Login"

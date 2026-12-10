@@ -26,27 +26,27 @@ function Reports({ totalSalary = "90000", AveregeSalary = "30000", HightstSalary
     return (
         <div style={{ padding: 30, minHeight: "100vh", fontFamily: "Arial" }}>
             <div style={{ marginBottom: 30 }}>
-                <h1 style={{background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: 32, margin: 0, color: "#111", backgroundColor: "", color: "white", fontWeight: "bold" }}>Teachers Salaries
-                     <button style={{
-                    backgroundColor: "#1e293b",
-                    color: "#60a5fa",
-                    border: "1px solid #3b82f6",
-                    padding: "8px 16px",
-                    marginLeft:"30vw",marginBottom:"12px",
-                    borderRadius: "8px",
-                    fontSize: "13px",
-                    fontWeight: "bold",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    boxShadow: "0 2px 4px rgba(0,0,0,0.2)"
-                }} onClick={() => setIsOpen(true)}>Export</button>
+                <h1 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: 32, margin: 0, color: "#111", backgroundColor: "", color: "white", fontWeight: "bold" }}>Teachers Salaries
+                    <button style={{
+                        backgroundColor: "#1e293b",
+                        color: "#60a5fa",
+                        border: "1px solid #3b82f6",
+                        padding: "8px 16px",
+                        marginLeft: "30vw", marginBottom: "12px",
+                        borderRadius: "8px",
+                        fontSize: "13px",
+                        fontWeight: "bold",
+                        cursor: "pointer",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        boxShadow: "0 2px 4px rgba(0,0,0,0.2)"
+                    }} onClick={() => setIsOpen(true)}>Export</button>
                 </h1>
 
-                <h2 style={{ fontSize: 16, backgroundColor: "white", fontWeight: "normal",background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", color: "white", marginTop: 5 }}>
+                <h2 style={{ fontSize: 16, backgroundColor: "white", fontWeight: "normal", background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", color: "white", marginTop: 5 }}>
                     Calculate And Manage Teacher Compensation
-                </h2>     
+                </h2>
             </div>
 
             <div style={{ display: "flex", gap: 20 }}>
@@ -73,7 +73,7 @@ function Reports({ totalSalary = "90000", AveregeSalary = "30000", HightstSalary
 
             <br />
             <div style={{ border: "2px solid #d1d5db", color: "black", padding: 20 }}>
-                <h2 style={{background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", margin: "0 0 20px 0",color:"white" }}>Teacher Salary Detail</h2>
+                <h2 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", margin: "0 0 20px 0", color: "white" }}>Teacher Salary Detail</h2>
                 {teachers.map((teacher) => (
                     <div
                         key={teacher.id}

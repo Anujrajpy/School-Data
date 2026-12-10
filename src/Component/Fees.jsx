@@ -36,9 +36,9 @@ function Fees() {
     const pendingCount = feesData.length - paidCount;
 
     return (
-     <div style={{   color: "#ffffff", padding: "24px", borderRadius: "12px", boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.5)", border: "1px solid #1f2937" }}>
-      <h2 style={{background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)",}} className="text-xl font-bold mb-2">Fees Management</h2>
-      <p   className="text-sm text-gray-300">
+        <div style={{ color: "#ffffff", padding: "24px", borderRadius: "12px", boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.5)", border: "1px solid #1f2937" }}>
+            <h2 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", }} className="text-xl font-bold mb-2">Fees Management</h2>
+            <p className="text-sm text-gray-300">
                 Paid: <span className="text-green-500 font-bold">{paidCount}</span> |
                 Pending: <span className="text-red-500 font-bold ml-1">{pendingCount}</span>
             </p>
@@ -57,7 +57,7 @@ function Fees() {
                     </tr>
                 </thead>
 
-                
+
                 <tbody>
                     {feesData.map((s, index) => (
                         <tr key={s.id} className="border-b border-gray-800">
@@ -81,7 +81,7 @@ function Fees() {
                                     Change Status
                                 </button>
                             </td>
-                        </tr>    
+                        </tr>
                     ))}
                 </tbody>
             </table>

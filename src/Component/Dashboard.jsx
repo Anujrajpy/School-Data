@@ -31,14 +31,14 @@ function Dashboard({ totalStudent = 10, totatalStaff = 3, presentCount = 0, abse
             </div>
 
             <div style={{ marginTop: "24px", background: "#0f172a", padding: "20px", borderRadius: "10px", border: "1px solid #1e3a8a", boxShadow: "0 0 15px rgba(30, 58, 138, 0.3)" }}>
-                <h3 style={{ color: "#60a5fa", margin: "0 0 16px 0", fontSize: "20px",fontWeight:"bold" }}>📌 Recent Activity</h3>
+                <h3 style={{ color: "#60a5fa", margin: "0 0 16px 0", fontSize: "20px", fontWeight: "bold" }}>📌 Recent Activity</h3>
 
                 <p style={{ margin: "8px 0", fontSize: "17px", color: "#d1d5db" }}>🔵 Principal: Dr. Suchi Sharma</p>
 
-                <p style={{ margin: "8px 0", color: "#d1d5db",fontSize:"17px" }}>🟢 Class 10th: 10 Students Loaded</p>
+                <p style={{ margin: "8px 0", color: "#d1d5db", fontSize: "17px" }}>🟢 Class 10th: 10 Students Loaded</p>
 
                 <p style={{ margin: "8px 0", fontSize: "17px", color: "#d1d5db" }}>🟡 Fees: 5 Paid | 5 Pending</p>
-                
+
                 <p style={{ margin: "8px 0", fontSize: "17px", color: "#d1d5db" }}>🟣 Monthly payroll: ₹90,000</p>
             </div>
         </div>

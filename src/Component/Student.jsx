@@ -96,11 +96,13 @@ function Student() {
   );
 
   return (
-    <div style={{ colorScheme: "dark"  }} >
-      <h2 style={{background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)",fontSize:"40px",fontWeight:"bold",fontStyle:"revert-layer",
+    <div style={{ colorScheme: "dark" }} >
+      <h2 style={{
+        background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: "40px", fontWeight: "bold", fontStyle: "revert-layer",
       }} >Student Data ({students.length})</h2>
-      <h3 style={{    background: "linear-gradient(135deg, #050811 0%, #000000 100%)",
-}} className="mb-2 my-3 ">Present: {presentCount} | Absent: {absentCount}</h3>
+      <h3 style={{
+        background: "linear-gradient(135deg, #050811 0%, #000000 100%)",
+      }} className="mb-2 my-3 ">Present: {presentCount} | Absent: {absentCount}</h3>
 
       <input
         style={{ padding: "2px 12px", marginBottom: "6px", borderRadius: "16px", border: "1px solid gray", width: "75%", background: "#fffbeb", color: "black", outline: "none" }}
@@ -111,7 +113,7 @@ function Student() {
       />
       {/* Email Input aur Add Button ek hi line mein (Right side) */}
       <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "6px" }}>
-        
+
         <input
           style={{ padding: "2px 12px", borderRadius: "16px", border: "1px solid gray", width: "75%", background: "#fffbeb", color: "black", outline: "none" }}
           placeholder="Email"
@@ -120,7 +122,7 @@ function Student() {
         />
 
         <button
-          style={{ padding: "4px 14px",marginLeft:"7vw", height: "40px", borderRadius: "16px", border: "1px solid gray", background: "green", color: "white", outline: "none", cursor: "pointer", fontWeight: "bold", fontSize: "12px" }}
+          style={{ padding: "4px 14px", marginLeft: "7vw", height: "40px", borderRadius: "16px", border: "1px solid gray", background: "green", color: "white", outline: "none", cursor: "pointer", fontWeight: "bold", fontSize: "12px" }}
           onClick={() => {
             if (editId) {
               editStudent(editId, naam);
@@ -136,7 +138,7 @@ function Student() {
         </button>
 
       </div>
- 
+
 
       <input
         style={{ padding: "2px 12px", marginBottom: "6px", borderRadius: "16px", border: "1px solid gray", width: "75%", background: "#fffbeb", color: "black", outline: "none" }}
@@ -146,7 +148,7 @@ function Student() {
         onChange={((e) => setSearch(e.target.value))}
       />
 
-      
+
       <table style={{ width: "100%", textAlign: "left", marginTop: "20px", borderCollapse: "collapse", overflowX: "auto", display: "block" }}>
 
         {filteredStudents.map((student) => (
@@ -157,7 +159,7 @@ function Student() {
 
 
             <td style={{ padding: "12px", whiteSpace: "nowrap" }}>
-              
+
               <button style={{ background: "#16a34a", color: "white", padding: "4px 10px", borderRadius: "4px", border: "none", fontWeight: "bold", marginRight: "5px", cursor: "pointer" }} onClick={() => MarkAttendance(student.login.uuid, true)}>P</button>
 
 
