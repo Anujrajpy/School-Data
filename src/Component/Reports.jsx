@@ -44,10 +44,11 @@ function Reports() {
     return (
         <div className="reports-page">
 
+            {/* Heading */}
             <div className="reports-heading">
                 <div>
-                    <span>ANALYTICS & REPORTS</span>
-                    <h1>Reports</h1>
+                    <span className="reports-eyebrow">ANALYTICS & REPORTS</span>
+                    <h1>Reports Overview</h1>
                     <p>View your school management reports and summaries.</p>
                 </div>
 
@@ -56,8 +57,12 @@ function Reports() {
                 </div>
             </div>
 
+            {/* Filter */}
             <div className="reports-filter">
-                <label>Filter Reports</label>
+                <div>
+                    <h3>Report Categories</h3>
+                    <p>Select a category to filter reports.</p>
+                </div>
 
                 <select
                     value={reportType}
@@ -71,9 +76,11 @@ function Reports() {
                 </select>
             </div>
 
+            {/* Report Cards */}
             <div className="reports-grid">
                 {filteredReports.map((report) => (
                     <div className="report-card" key={report.id}>
+
                         <div className="report-card-top">
                             <div className="report-icon">
                                 {report.icon}
@@ -91,11 +98,14 @@ function Reports() {
                             <strong>{report.value}</strong>
                             <span>{report.label}</span>
                         </div>
+
                     </div>
                 ))}
             </div>
 
+            {/* Attendance Summary */}
             <div className="reports-summary">
+
                 <div className="reports-section-heading">
                     <div>
                         <h2>Attendance Summary</h2>
@@ -135,9 +145,12 @@ function Reports() {
                         />
                     </div>
                 </div>
+
             </div>
 
+            {/* Fee Summary */}
             <div className="reports-summary">
+
                 <div className="reports-section-heading">
                     <div>
                         <h2>Fee Summary</h2>
@@ -147,6 +160,7 @@ function Reports() {
                 </div>
 
                 <div className="fee-summary-grid">
+
                     <div className="fee-summary-item">
                         <span className="fee-summary-icon paid-icon">✓</span>
                         <div>
@@ -162,10 +176,13 @@ function Reports() {
                             <h3>{pendingCount}</h3>
                         </div>
                     </div>
+
                 </div>
             </div>
 
+            {/* Student Table */}
             <div className="reports-table-panel">
+
                 <div className="reports-section-heading">
                     <div>
                         <h2>Student Report Details</h2>
@@ -176,6 +193,7 @@ function Reports() {
 
                 <div className="reports-table-wrapper">
                     <table className="reports-table">
+
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -190,8 +208,11 @@ function Reports() {
                             {studentData.map((student, index) => (
                                 <tr key={student.id}>
                                     <td>{index + 1}</td>
-                                    <td>{student.name}</td>
+                                    <td className="report-student-name">
+                                        {student.name}
+                                    </td>
                                     <td>{student.className}</td>
+
                                     <td>
                                         <span className={
                                             student.attendance === "Present"
@@ -201,6 +222,7 @@ function Reports() {
                                             {student.attendance}
                                         </span>
                                     </td>
+
                                     <td>
                                         <span className={
                                             student.fee === "Paid"
@@ -213,6 +235,7 @@ function Reports() {
                                 </tr>
                             ))}
                         </tbody>
+
                     </table>
                 </div>
             </div>
