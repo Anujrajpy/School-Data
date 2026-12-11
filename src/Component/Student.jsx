@@ -5,6 +5,7 @@ import "./Student.css";
 function Student() {
     const [students, setStudents] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -13,7 +14,12 @@ function Student() {
 
     useEffect(() => {
         fetch("https://randomuser.me/api/?results=10&nat=in")
-            .then((response) => response.json())
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Unable to load students");
+                }
+                return response.json();
+            })
             .then((data) => {
                 const studentData = data.results.map((user) => ({
                     id: user.login.uuid,
@@ -23,14 +29,22 @@ function Student() {
                 }));
 
                 setStudents(studentData);
+                setError("");
             })
             .catch((error) => {
                 console.error("Student API Error:", error);
+                setError("Students could not be loaded. Please refresh the page.");
             })
             .finally(() => {
                 setLoading(false);
             });
     }, []);
+
+    function resetForm() {
+        setName("");
+        setEmail("");
+        setEditId(null);
+    }
 
     function handleAdd() {
         if (!name.trim() || !email.trim()) {
@@ -46,8 +60,7 @@ function Student() {
         };
 
         setStudents((prev) => [newStudent, ...prev]);
-        setName("");
-        setEmail("");
+        resetForm();
     }
 
     function handleEdit() {
@@ -59,20 +72,26 @@ function Student() {
         setStudents((prev) =>
             prev.map((student) =>
                 student.id === editId
-                    ? { ...student, name: name.trim(), email: email.trim() }
+                    ? {
+                        ...student,
+                        name: name.trim(),
+                        email: email.trim()
+                    }
                     : student
             )
         );
 
-        setName("");
-        setEmail("");
-        setEditId(null);
+        resetForm();
     }
 
     function handleDelete(id) {
         setStudents((prev) =>
             prev.filter((student) => student.id !== id)
         );
+
+        if (editId === id) {
+            resetForm();
+        }
     }
 
     function handleAttendance(id, status) {
@@ -85,8 +104,15 @@ function Student() {
         );
     }
 
+    function handleStartEdit(student) {
+        setEditId(student.id);
+        setName(student.name);
+        setEmail(student.email);
+    }
+
     const filteredStudents = students.filter((student) =>
-        student.name.toLowerCase().includes(searchText.toLowerCase())
+        student.name.toLowerCase().includes(searchText.toLowerCase()) ||
+        student.email.toLowerCase().includes(searchText.toLowerCase())
     );
 
     const presentCount = students.filter(
@@ -98,9 +124,10 @@ function Student() {
     return (
         <div className="student-page">
 
+            {/* Heading */}
             <div className="student-heading">
                 <div>
-                    <span>STUDENT MANAGEMENT</span>
+                    <span className="student-subtitle">STUDENT MANAGEMENT</span>
                     <h1>Students</h1>
                     <p>Manage student records and daily attendance.</p>
                 </div>
@@ -111,9 +138,11 @@ function Student() {
                 </div>
             </div>
 
+            {/* Statistics */}
             <div className="student-stats">
+
                 <div className="student-stat-card">
-                    <span>🎓</span>
+                    <div className="student-stat-icon">🎓</div>
                     <div>
                         <p>Total Students</p>
                         <h2>{students.length}</h2>
@@ -121,7 +150,7 @@ function Student() {
                 </div>
 
                 <div className="student-stat-card present">
-                    <span>✅</span>
+                    <div className="student-stat-icon">✓</div>
                     <div>
                         <p>Present Today</p>
                         <h2>{presentCount}</h2>
@@ -129,16 +158,27 @@ function Student() {
                 </div>
 
                 <div className="student-stat-card absent">
-                    <span>📋</span>
+                    <div className="student-stat-icon">📋</div>
                     <div>
                         <p>Absent Today</p>
                         <h2>{absentCount}</h2>
                     </div>
                 </div>
+
             </div>
 
+            {/* Add Student Form */}
             <div className="student-form-panel">
-                <h3>{editId ? "Edit Student" : "Add New Student"}</h3>
+                <div className="student-section-heading">
+                    <div>
+                        <h3>{editId ? "Edit Student" : "Add New Student"}</h3>
+                        <p>
+                            {editId
+                                ? "Update student information."
+                                : "Enter details to add a new student."}
+                        </p>
+                    </div>
+                </div>
 
                 <div className="student-form">
                     <input
@@ -165,11 +205,7 @@ function Student() {
                     {editId && (
                         <button
                             className="student-cancel-btn"
-                            onClick={() => {
-                                setEditId(null);
-                                setName("");
-                                setEmail("");
-                            }}
+                            onClick={resetForm}
                         >
                             Cancel
                         </button>
@@ -177,7 +213,9 @@ function Student() {
                 </div>
             </div>
 
+            {/* Student Records */}
             <div className="student-list-panel">
+
                 <div className="student-list-heading">
                     <div>
                         <h3>Student Records</h3>
@@ -186,7 +224,7 @@ function Student() {
 
                     <input
                         type="text"
-                        placeholder="Search student..."
+                        placeholder="Search name or email..."
                         value={searchText}
                         onChange={(e) => setSearchText(e.target.value)}
                     />
@@ -194,6 +232,7 @@ function Student() {
 
                 <div className="student-table-wrapper">
                     <table className="student-table">
+
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -211,6 +250,12 @@ function Student() {
                                         Loading students...
                                     </td>
                                 </tr>
+                            ) : error ? (
+                                <tr>
+                                    <td colSpan="5" className="student-empty student-error">
+                                        {error}
+                                    </td>
+                                </tr>
                             ) : filteredStudents.length > 0 ? (
                                 filteredStudents.map((student, index) => (
                                     <tr key={student.id}>
@@ -218,7 +263,9 @@ function Student() {
 
                                         <td>
                                             <div className="student-name">
-                                                <span>👤</span>
+                                                <span className="student-avatar">
+                                                    {student.name.charAt(0).toUpperCase()}
+                                                </span>
                                                 {student.name}
                                             </div>
                                         </td>
@@ -259,11 +306,7 @@ function Student() {
                                             <div className="student-actions">
                                                 <button
                                                     className="student-edit-btn"
-                                                    onClick={() => {
-                                                        setEditId(student.id);
-                                                        setName(student.name);
-                                                        setEmail(student.email);
-                                                    }}
+                                                    onClick={() => handleStartEdit(student)}
                                                 >
                                                     Edit
                                                 </button>
@@ -286,8 +329,14 @@ function Student() {
                                 </tr>
                             )}
                         </tbody>
+
                     </table>
                 </div>
+
+                <div className="student-table-footer">
+                    Showing {filteredStudents.length} of {students.length} students
+                </div>
+
             </div>
 
         </div>

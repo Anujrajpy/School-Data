@@ -1,13 +1,14 @@
 
 .staff-page {
     width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 23px;
     color: #e5e7eb;
 }
 
-/* Principal */
+/* Principal Card */
 .principal-card {
     display: flex;
     align-items: center;
@@ -16,12 +17,12 @@
     background: linear-gradient(135deg, #172c50, #0f172a);
     border: 1px solid #31517e;
     border-radius: 14px;
-    box-sizing: border-box;
 }
 
 .principal-avatar {
     width: 65px;
     height: 65px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -29,10 +30,10 @@
     border: 1px solid #4774b2;
     border-radius: 14px;
     font-size: 30px;
-    flex-shrink: 0;
 }
 
-.principal-label {
+.principal-label,
+.staff-page-subtitle {
     color: #60a5fa;
     font-size: 11px;
     font-weight: bold;
@@ -40,7 +41,7 @@
 }
 
 .principal-details h1 {
-    color: white;
+    color: #ffffff;
     font-size: 24px;
     margin: 7px 0 12px;
 }
@@ -52,13 +53,13 @@
 }
 
 .principal-info p {
-    color: #94a3b8;
+    color: #cbd5e1;
     font-size: 13px;
     margin: 0;
 }
 
 .principal-info strong {
-    color: white;
+    color: #ffffff;
     margin-left: 6px;
 }
 
@@ -71,13 +72,13 @@
 }
 
 .staff-page-heading h2 {
-    color: white;
+    color: #ffffff;
     font-size: 25px;
-    margin: 0 0 6px;
+    margin: 7px 0 6px;
 }
 
 .staff-page-heading p {
-    color: #94a3b8;
+    color: #cbd5e1;
     font-size: 13px;
     margin: 0;
 }
@@ -86,14 +87,14 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #142442;
-    border: 1px solid #263f68;
+    background: #172c50;
+    border: 1px solid #31517e;
     border-radius: 10px;
     padding: 12px 17px;
 }
 
 .staff-count span {
-    color: #94a3b8;
+    color: #cbd5e1;
     font-size: 12px;
 }
 
@@ -102,7 +103,7 @@
     font-size: 20px;
 }
 
-/* Search and Add */
+/* Search and Add Panels */
 .staff-controls {
     display: grid;
     grid-template-columns: 1fr 1.4fr;
@@ -112,28 +113,34 @@
 .staff-panel {
     min-width: 0;
     padding: 20px;
-    background: #111c35;
-    border: 1px solid #263653;
+    background: #172c50;
+    border: 1px solid #31517e;
     border-radius: 13px;
-    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
 .staff-panel h3 {
-    color: white;
+    color: #ffffff;
     font-size: 16px;
     margin: 0 0 6px;
 }
 
 .staff-panel > p {
-    color: #94a3b8;
+    color: #cbd5e1;
     font-size: 12px;
     margin: 0 0 16px;
 }
 
-.staff-search-row {
+/* Inputs */
+.staff-search-row,
+.staff-form-row {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+.staff-form-row {
+    flex-wrap: wrap;
 }
 
 .staff-search-row input,
@@ -142,25 +149,29 @@
     min-width: 0;
     height: 40px;
     padding: 0 12px;
-    background: #0b1329;
-    color: white;
-    border: 1px solid #334155;
+    background: #0f1d36;
+    color: #ffffff;
+    border: 1px solid #47648e;
     border-radius: 7px;
     outline: none;
-    box-sizing: border-box;
     font-size: 13px;
+}
+
+.staff-form-row input {
+    flex: 1 1 120px;
 }
 
 .staff-search-row input:focus,
 .staff-form-row input:focus {
-    border-color: #3b82f6;
+    border-color: #60a5fa;
 }
 
 .staff-search-row input::placeholder,
 .staff-form-row input::placeholder {
-    color: #64748b;
+    color: #94a3b8;
 }
 
+/* Buttons */
 .staff-search-btn,
 .staff-clear-btn,
 .staff-add-btn,
@@ -179,36 +190,27 @@
 
 .staff-search-btn {
     background: #2563eb;
-    color: white;
+    color: #ffffff;
 }
 
 .staff-search-btn:hover {
     background: #1d4ed8;
 }
 
-.staff-clear-btn {
-    background: #334155;
-    color: white;
-}
-
-.staff-clear-btn:hover {
+.staff-clear-btn,
+.staff-cancel-btn {
     background: #475569;
+    color: #ffffff;
 }
 
-.staff-form-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.staff-form-row input {
-    flex: 1 1 120px;
+.staff-clear-btn:hover,
+.staff-cancel-btn:hover {
+    background: #334155;
 }
 
 .staff-add-btn {
     background: #16a34a;
-    color: white;
+    color: #ffffff;
 }
 
 .staff-add-btn:hover {
@@ -217,24 +219,21 @@
 
 .staff-save-btn {
     background: #2563eb;
-    color: white;
+    color: #ffffff;
 }
 
 .staff-save-btn:hover {
     background: #1d4ed8;
 }
 
-.staff-cancel-btn {
-    background: #475569;
-    color: white;
-}
-
-/* Staff Table */
+/* Table */
 .staff-table-panel {
-    background: #111c35;
-    border: 1px solid #263653;
+    min-width: 0;
+    background: #172c50;
+    border: 1px solid #31517e;
     border-radius: 13px;
     overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
 .staff-table-heading {
@@ -243,24 +242,24 @@
     align-items: center;
     gap: 12px;
     padding: 20px;
-    border-bottom: 1px solid #263653;
+    border-bottom: 1px solid #31517e;
 }
 
 .staff-table-heading h3 {
-    color: white;
+    color: #ffffff;
     font-size: 17px;
     margin: 0 0 5px;
 }
 
 .staff-table-heading p {
-    color: #94a3b8;
+    color: #cbd5e1;
     font-size: 12px;
     margin: 0;
 }
 
 .staff-table-heading > span {
-    color: #93c5fd;
-    background: #1e3a5f;
+    color: #bfdbfe;
+    background: #1e40af;
     padding: 7px 12px;
     border-radius: 20px;
     font-size: 11px;
@@ -280,17 +279,18 @@
 }
 
 .staff-table th {
-    color: #94a3b8;
-    background: #17243d;
+    color: #cbd5e1;
+    background: #102341;
     padding: 15px 18px;
     font-size: 12px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .staff-table td {
-    color: #e5e7eb;
+    color: #e2e8f0;
     padding: 16px 18px;
-    border-bottom: 1px solid #263653;
+    border-bottom: 1px solid #31517e;
     font-size: 13px;
 }
 
@@ -299,36 +299,42 @@
 }
 
 .staff-table tbody tr:hover {
-    background: #182943;
+    background: #20395e;
 }
 
+/* Teacher Details */
 .teacher-name {
     display: flex;
     align-items: center;
     gap: 10px;
+    color: #ffffff;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .teacher-avatar {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
     align-items: center;
+    color: #bfdbfe;
     background: #263f68;
     border-radius: 50%;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .subject-badge {
     display: inline-block;
-    color: #93c5fd;
-    background: #1e3a5f;
+    color: #bfdbfe;
+    background: #1e40af;
     border-radius: 20px;
     padding: 6px 12px;
     font-size: 11px;
 }
 
+/* Actions */
 .staff-actions {
     display: flex;
     align-items: center;
@@ -340,6 +346,7 @@
     padding: 7px 12px;
     border: none;
     border-radius: 6px;
+    color: #ffffff;
     font-size: 11px;
     font-weight: bold;
     cursor: pointer;
@@ -347,16 +354,14 @@
 }
 
 .staff-edit-btn {
-    color: #fef3c7;
-    background: #a16207;
+    background: #d97706;
 }
 
 .staff-edit-btn:hover {
-    background: #ca8a04;
+    background: #b45309;
 }
 
 .staff-delete-btn {
-    color: white;
     background: #dc2626;
 }
 
@@ -364,20 +369,27 @@
     background: #b91c1c;
 }
 
+/* Empty State and Footer */
 .staff-empty {
     text-align: center;
     padding: 30px !important;
-    color: #94a3b8 !important;
+    color: #cbd5e1 !important;
 }
 
-/* Tablet */
+.staff-table-footer {
+    padding: 13px 20px;
+    color: #cbd5e1;
+    border-top: 1px solid #31517e;
+    font-size: 12px;
+}
+
+/* Responsive */
 @media (max-width: 1000px) {
     .staff-controls {
         grid-template-columns: 1fr;
     }
 }
 
-/* Mobile */
 @media (max-width: 550px) {
     .staff-page {
         gap: 18px;
@@ -401,6 +413,10 @@
     .principal-info {
         gap: 8px;
         flex-direction: column;
+    }
+
+    .staff-page-heading {
+        align-items: flex-start;
     }
 
     .staff-page-heading h2 {

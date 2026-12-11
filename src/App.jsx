@@ -11,24 +11,28 @@ import Footer from "./Component/Footer";
 function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+    const handleLogin = () => {
+        setIsLoggedIn(true);
+    };
+
+    const handleLogout = () => {
+        setIsLoggedIn(false);
+    };
+
     if (!isLoggedIn) {
-        return (
-            <Login
-                onLogin={() => setIsLoggedIn(true)}
-            />
-        );
+        return <Login onLogin={handleLogin} />;
     }
 
     return (
         <div className="app-container">
-            <Sidebar
-                onLogout={() => setIsLoggedIn(false)}
-            />
+            <Sidebar onLogout={handleLogout} />
 
             <div className="app-content">
                 <Header />
 
-                <Main />
+                <main className="app-main">
+                    <Main />
+                </main>
 
                 <Footer />
             </div>
