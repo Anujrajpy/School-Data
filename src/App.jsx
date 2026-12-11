@@ -12,16 +12,24 @@ function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
 
     if (!isLoggedIn) {
-        return <Login onLogin={() => setIsLoggedIn(true)} />;
+        return (
+            <Login
+                onLogin={() => setIsLoggedIn(true)}
+            />
+        );
     }
 
     return (
         <div className="app-container">
-            <Sidebar onLogout={() => setIsLoggedIn(false)} />
+            <Sidebar
+                onLogout={() => setIsLoggedIn(false)}
+            />
 
             <div className="app-content">
                 <Header />
+
                 <Main />
+
                 <Footer />
             </div>
         </div>
