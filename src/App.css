@@ -38,6 +38,28 @@ body {
     gap: 15px;
     overflow-y: auto;
     overflow-x: hidden;
+
+    /* Scrollbar Color */
+    scrollbar-width: thin;
+    scrollbar-color: #2563eb #0b1329;
+}
+
+/* Chrome, Edge, Safari */
+.app-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.app-content::-webkit-scrollbar-track {
+    background: #0b1329;
+}
+
+.app-content::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+}
+
+.app-content::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
 }
 
 .app-main {
