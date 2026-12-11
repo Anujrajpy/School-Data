@@ -1,8 +1,9 @@
+
 .sidebar {
     width: 250px;
     min-width: 250px;
     height: 100vh;
-    padding: 25px 18px;
+    padding: 22px 16px;
     background: #111d38;
     border-right: 1px solid #263653;
 
@@ -10,11 +11,160 @@
     flex-direction: column;
     justify-content: space-between;
 
-    position: sticky;
-    top: 0;
-    align-self: flex-start;
-
     box-sizing: border-box;
     color: #ffffff;
-    overflow-y: auto;
+
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+}
+
+/* Sidebar Top */
+
+.sidebar-top {
+    width: 100%;
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    padding: 5px 10px 25px;
+    margin: 0;
+    border-bottom: 1px solid #263653;
+}
+
+/* Navigation */
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.sidebar-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+
+    border-radius: 9px;
+    color: #aebbd0;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+.sidebar-links a:hover {
+    background: #1d2d4d;
+    color: #ffffff;
+}
+
+.sidebar-links a.active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+.sidebar-links a span {
+    font-size: 18px;
+}
+
+/* Sidebar Bottom */
+
+.sidebar-bottom {
+    width: 100%;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.sidebar-signature {
+    padding: 17px 10px;
+    margin-bottom: 12px;
+    border-top: 1px solid #263653;
+}
+
+.sidebar-signature p {
+    color: #8998b0;
+    font-size: 12px;
+    margin: 0 0 7px;
+}
+
+.sidebar-signature h4 {
+    color: #ffffff;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Logout Button */
+
+.sidebar-logout {
+    width: 100%;
+    padding: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid #7f2938;
+    border-radius: 9px;
+
+    background: #351d30;
+    color: #ffb4bd;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.sidebar-logout:hover {
+    background: #7f2938;
+    color: #ffffff;
+}
+
+.sidebar-logout span {
+    font-size: 17px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .sidebar-logo {
+        padding-bottom: 15px;
+    }
+
+    .sidebar-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .sidebar-links a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 18px;
+    }
+
+    .sidebar-signature {
+        padding: 12px 5px;
+        margin-bottom: 10px;
+    }
 }
