@@ -1,11 +1,11 @@
 
 .header {
     width: 100%;
-    min-height: 75px;
-    padding: 15px 25px;
-    background: #111c35;
-    border: 1px solid #263653;
-    border-radius: 12px;
+    min-height: 95px;
+    padding: 18px 24px;
+    background: linear-gradient(120deg, #111c35, #162746);
+    border: 1px solid #263f68;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -13,57 +13,102 @@
     box-sizing: border-box;
 }
 
+.header-tag {
+    display: inline-block;
+    color: #60a5fa;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
 .header-left h1 {
     color: #ffffff;
-    font-size: 22px;
+    font-size: 23px;
     margin: 0 0 5px;
 }
 
 .header-left p {
     color: #94a3b8;
-    font-size: 13px;
+    font-size: 12px;
     margin: 0;
 }
 
 .header-profile {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
+    padding: 9px 13px;
+    background: #0b1730;
+    border: 1px solid #263f68;
+    border-radius: 11px;
 }
 
 .profile-icon {
-    width: 40px;
-    height: 40px;
-    background: #1e3a8a;
-    border-radius: 50%;
+    width: 42px;
+    height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #1e3a8a;
+    border-radius: 11px;
     font-size: 20px;
 }
 
-.header-profile h4 {
+.profile-info h4 {
     color: white;
+    font-size: 13px;
     margin: 0 0 4px;
-    font-size: 14px;
 }
 
-.header-profile p {
+.profile-info p {
     color: #94a3b8;
-    margin: 0;
     font-size: 11px;
+    margin: 0;
+}
+
+.profile-status {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
 }
 
 @media (max-width: 550px) {
     .header {
-        padding: 12px;
+        min-height: 80px;
+        padding: 13px;
     }
 
     .header-left h1 {
         font-size: 17px;
     }
 
+    .header-left p {
+        font-size: 10px;
+    }
+
+    .header-tag {
+        font-size: 8px;
+    }
+
     .header-profile {
+        padding: 7px;
         gap: 6px;
+    }
+
+    .profile-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .profile-info h4 {
+        font-size: 11px;
+    }
+
+    .profile-info p,
+    .profile-status {
+        display: none;
     }
 }

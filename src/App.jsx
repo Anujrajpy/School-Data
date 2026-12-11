@@ -11,7 +11,6 @@ import Footer from "./Component/Footer";
 function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-    // Login hone tak dashboard nahi dikhega
     if (!isLoggedIn) {
         return <Login onLogin={() => setIsLoggedIn(true)} />;
     }
@@ -22,9 +21,7 @@ function App() {
 
             <div className="app-content">
                 <Header />
-
                 <Main />
-
                 <Footer />
             </div>
         </div>

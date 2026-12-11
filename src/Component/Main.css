@@ -1,14 +1,20 @@
 
-.main-content {
+.main-container {
     width: 100%;
     min-height: calc(100vh - 150px);
-    padding: 25px 0;
+    padding: 25px;
     box-sizing: border-box;
-    color: white;
+    background: #f1f5f9;
 }
 
-@media (max-width: 550px) {
-    .main-content {
-        padding: 15px 0;
+@media (max-width: 768px) {
+    .main-container {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-container {
+        padding: 10px;
     }
 }

@@ -1,184 +1,123 @@
-import React from "react";
+
+import { useState } from "react";
 import "./Dashboard.css";
 
-function Dashboard({
-    totalStudent = 10,
-    totatalStaff = 3,
-    presentCount = 0,
-    absentCount = 10
-}) {
-    const totalAttendance = presentCount + absentCount;
+function Dashboard() {
+    const [totalStudent] = useState(10);
+    const [totalStaff] = useState(3);
+    const [presentCount] = useState(0);
+    const [absentCount] = useState(10);
 
-    const attendancePercentage = totalAttendance > 0
-        ? Math.round((presentCount / totalAttendance) * 100)
-        : 0;
+    const activities = [
+        {
+            icon: "🎓",
+            title: "Student Management",
+            description: "Student records are available.",
+            time: "Recently"
+        },
+        {
+            icon: "👨‍🏫",
+            title: "Staff Management",
+            description: "Staff information is updated.",
+            time: "Recently"
+        },
+        {
+            icon: "💰",
+            title: "Fee Management",
+            description: "Fee records are available.",
+            time: "Recently"
+        }
+    ];
 
     return (
         <div className="dashboard">
-
-            <div className="dashboard-header">
+            <div className="dashboard-heading">
                 <div>
-                    <span className="dashboard-label">OVERVIEW</span>
-                    <h2 className="dashboard-title">Dashboard Overview</h2>
-                    <p>Welcome to your School Management Dashboard</p>
+                    <p className="dashboard-subtitle">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here is your school overview.</p>
                 </div>
 
-                <div className="dashboard-badge">
-                    <span className="status-dot"></span>
-                    School Overview
+                <div className="dashboard-date">
+                    📅 School Overview
                 </div>
-            </div>
-
-            <div className="section-heading">
-                <h3>School Statistics</h3>
-                <p>Quick overview of your school data</p>
             </div>
 
             <div className="dashboard-cards">
-
-                <div className="dashboard-card student-card">
+                <div className="dashboard-card blue">
                     <div className="card-top">
-                        <div>
-                            <p>Total Students</p>
-                            <h3>{totalStudent}</h3>
-                        </div>
+                        <span>Total Students</span>
                         <span className="card-icon">🎓</span>
                     </div>
-                    <div className="card-footer">
-                        <span>↗ +2</span>
-                        <p>From last month</p>
-                    </div>
+                    <h2>{totalStudent}</h2>
+                    <p>Registered students</p>
                 </div>
 
-                <div className="dashboard-card staff-card">
+                <div className="dashboard-card purple">
                     <div className="card-top">
-                        <div>
-                            <p>Total Staff</p>
-                            <h3>{totatalStaff}</h3>
-                        </div>
+                        <span>Total Staff</span>
                         <span className="card-icon">👨‍🏫</span>
                     </div>
-                    <div className="card-footer">
-                        <span>↗ +1</span>
-                        <p>From last month</p>
-                    </div>
+                    <h2>{totalStaff}</h2>
+                    <p>School staff members</p>
                 </div>
 
-                <div className="dashboard-card present-card">
+                <div className="dashboard-card green">
                     <div className="card-top">
-                        <div>
-                            <p>Present Today</p>
-                            <h3>{presentCount}</h3>
-                        </div>
+                        <span>Present Today</span>
                         <span className="card-icon">✅</span>
                     </div>
-                    <div className="card-footer">
-                        <span>● Today</span>
-                        <p>Present students</p>
-                    </div>
+                    <h2>{presentCount}</h2>
+                    <p>Students present</p>
                 </div>
 
-                <div className="dashboard-card absent-card">
+                <div className="dashboard-card orange">
                     <div className="card-top">
-                        <div>
-                            <p>Absent Today</p>
-                            <h3>{absentCount}</h3>
-                        </div>
+                        <span>Absent Today</span>
                         <span className="card-icon">📋</span>
                     </div>
-                    <div className="card-footer">
-                        <span>● Today</span>
-                        <p>Absent students</p>
-                    </div>
+                    <h2>{absentCount}</h2>
+                    <p>Students absent</p>
                 </div>
-
             </div>
 
-            <div className="dashboard-details">
-
-                <div className="dashboard-panel activity-panel">
+            <div className="dashboard-bottom">
+                <div className="activity-panel">
                     <div className="panel-heading">
-                        <div>
-                            <h3>Recent Activity</h3>
-                            <p>Latest school updates</p>
-                        </div>
-                        <span className="panel-icon">📌</span>
+                        <h2>Recent Activity</h2>
+                        <span>School Updates</span>
                     </div>
 
-                    <div className="activity-list">
-
-                        <div className="activity-item">
-                            <span className="activity-dot blue"></span>
-                            <div>
-                                <h4>Principal Information</h4>
-                                <p>Dr. Suchi Sharma</p>
+                    {activities.map((activity, index) => (
+                        <div className="activity-item" key={index}>
+                            <div className="activity-icon">
+                                {activity.icon}
                             </div>
-                        </div>
 
-                        <div className="activity-item">
-                            <span className="activity-dot green"></span>
-                            <div>
-                                <h4>Student Records</h4>
-                                <p>Class 10th: 10 Students Loaded</p>
+                            <div className="activity-info">
+                                <h4>{activity.title}</h4>
+                                <p>{activity.description}</p>
                             </div>
-                        </div>
 
-                        <div className="activity-item">
-                            <span className="activity-dot yellow"></span>
-                            <div>
-                                <h4>Fee Updates</h4>
-                                <p>5 Paid | 5 Pending</p>
-                            </div>
+                            <span className="activity-time">
+                                {activity.time}
+                            </span>
                         </div>
-
-                        <div className="activity-item">
-                            <span className="activity-dot purple"></span>
-                            <div>
-                                <h4>Monthly Payroll</h4>
-                                <p>₹90,000</p>
-                            </div>
-                        </div>
-
-                    </div>
+                    ))}
                 </div>
 
-                <div className="dashboard-panel attendance-panel">
-                    <div className="panel-heading">
-                        <div>
-                            <h3>Attendance Overview</h3>
-                            <p>Today's attendance summary</p>
-                        </div>
-                        <span className="panel-icon">📊</span>
-                    </div>
-
-                    <div className="attendance-main">
-                        <h2>{attendancePercentage}%</h2>
-                        <p>Attendance Percentage</p>
-                    </div>
-
-                    <div className="attendance-stats">
-
-                        <div className="attendance-stat">
-                            <span className="attendance-indicator present-indicator"></span>
-                            <div>
-                                <p>Present</p>
-                                <h4>{presentCount}</h4>
-                            </div>
-                        </div>
-
-                        <div className="attendance-stat">
-                            <span className="attendance-indicator absent-indicator"></span>
-                            <div>
-                                <p>Absent</p>
-                                <h4>{absentCount}</h4>
-                            </div>
-                        </div>
-
+                <div className="welcome-panel">
+                    <div className="welcome-icon">🏫</div>
+                    <h2>Welcome to EduCRM</h2>
+                    <p>
+                        Manage students, staff, attendance and fees
+                        from one simple dashboard.
+                    </p>
+                    <div className="welcome-footer">
+                        <span>⚡</span> Smart School Management
                     </div>
                 </div>
-
             </div>
-
         </div>
     );
 }

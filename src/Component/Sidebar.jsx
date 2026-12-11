@@ -7,14 +7,22 @@ function Sidebar({ onLogout }) {
     return (
         <aside className="sidebar">
             <div>
-                <h2 className="sidebar-logo">🎓 EduCRM</h2>
+                <div className="sidebar-brand">
+                    <div className="sidebar-logo-icon">🎓</div>
+                    <div>
+                        <h2>EduCRM</h2>
+                        <p>School Portal</p>
+                    </div>
+                </div>
+
+                <p className="sidebar-menu-title">MAIN MENU</p>
 
                 <nav className="sidebar-links">
-                    <NavLink to="/" end>📊 Dashboard</NavLink>
-                    <NavLink to="/staff">👨‍🏫 Staff</NavLink>
-                    <NavLink to="/students">👨‍🎓 Student</NavLink>
-                    <NavLink to="/fees">💰 Fees</NavLink>
-                    <NavLink to="/reports">📈 Reports</NavLink>
+                    <NavLink to="/" end>📊 <span>Dashboard</span></NavLink>
+                    <NavLink to="/staff">👨‍🏫 <span>Staff</span></NavLink>
+                    <NavLink to="/students">👨‍🎓 <span>Students</span></NavLink>
+                    <NavLink to="/fees">💰 <span>Fees</span></NavLink>
+                    <NavLink to="/reports">📈 <span>Reports</span></NavLink>
                 </nav>
             </div>
 
@@ -24,7 +32,9 @@ function Sidebar({ onLogout }) {
                     <h4>⚡ Anuj Rana</h4>
                 </div>
 
-                <button onClick={onLogout}>Log Out</button>
+                <button onClick={onLogout}>
+                    ↪ Log Out
+                </button>
             </div>
         </aside>
     );

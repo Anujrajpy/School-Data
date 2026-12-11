@@ -1,5 +1,4 @@
 
-import React from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Dashboard from "./Dashboard";
@@ -12,7 +11,7 @@ import "./Main.css";
 
 function Main() {
     return (
-        <main className="main-content">
+        <main className="main-container">
             <Routes>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/staff" element={<StaffList />} />
