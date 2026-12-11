@@ -22,6 +22,13 @@ function Fees() {
     const [searchText, setSearchText] = useState("");
     const [editId, setEditId] = useState(null);
 
+    function resetForm() {
+        setName("");
+        setClassName("");
+        setAmount("");
+        setEditId(null);
+    }
+
     function handleAdd() {
         if (!name.trim() || !className.trim() || !amount || Number(amount) <= 0) {
             alert("Please enter valid student details and fee amount.");
@@ -83,13 +90,6 @@ function Fees() {
         );
     }
 
-    function resetForm() {
-        setName("");
-        setClassName("");
-        setAmount("");
-        setEditId(null);
-    }
-
     const filteredFees = fees.filter((fee) =>
         fee.name.toLowerCase().includes(searchText.toLowerCase())
     );
@@ -110,19 +110,21 @@ function Fees() {
     return (
         <div className="fees-page">
 
+            {/* Page Heading */}
             <div className="fees-heading">
                 <div>
-                    <span>FINANCE MANAGEMENT</span>
+                    <span className="fees-eyebrow">FINANCE MANAGEMENT</span>
                     <h1>Fees Management</h1>
                     <p>Track student fee payments and pending balances.</p>
                 </div>
 
                 <div className="fees-total-count">
-                    Total Records
+                    <span>Total Records</span>
                     <strong>{fees.length}</strong>
                 </div>
             </div>
 
+            {/* Statistics */}
             <div className="fees-stats">
 
                 <div className="fees-stat-card">
@@ -134,7 +136,7 @@ function Fees() {
                 </div>
 
                 <div className="fees-stat-card">
-                    <div className="fees-stat-icon green-icon">✅</div>
+                    <div className="fees-stat-icon green-icon">✓</div>
                     <div>
                         <p>Paid Students</p>
                         <h2>{paidFees.length}</h2>
@@ -159,50 +161,75 @@ function Fees() {
 
             </div>
 
+            {/* Add / Edit Form */}
             <div className="fees-form-panel">
-                <h3>{editId ? "Edit Fee Record" : "Add Fee Record"}</h3>
+
+                <div className="fees-panel-heading">
+                    <div>
+                        <h3>{editId !== null ? "Edit Fee Record" : "Add Fee Record"}</h3>
+                        <p>Enter student details and fee information.</p>
+                    </div>
+
+                    <span className="fees-form-icon">₹</span>
+                </div>
 
                 <div className="fees-form">
-                    <input
-                        type="text"
-                        placeholder="Student Name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                    />
 
-                    <input
-                        type="text"
-                        placeholder="Class (e.g. 10th)"
-                        value={className}
-                        onChange={(e) => setClassName(e.target.value)}
-                    />
+                    <div className="fees-input-group">
+                        <label>Student Name</label>
+                        <input
+                            type="text"
+                            placeholder="Enter student name"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
+                    </div>
 
-                    <input
-                        type="number"
-                        min="1"
-                        placeholder="Fee Amount"
-                        value={amount}
-                        onChange={(e) => setAmount(e.target.value)}
-                    />
+                    <div className="fees-input-group">
+                        <label>Class</label>
+                        <input
+                            type="text"
+                            placeholder="e.g. 10th"
+                            value={className}
+                            onChange={(e) => setClassName(e.target.value)}
+                        />
+                    </div>
 
-                    <button
-                        className="fees-add-btn"
-                        onClick={editId ? handleEdit : handleAdd}
-                    >
-                        {editId ? "Save Changes" : "+ Add Fee"}
-                    </button>
+                    <div className="fees-input-group">
+                        <label>Fee Amount (₹)</label>
+                        <input
+                            type="number"
+                            min="1"
+                            placeholder="Enter fee amount"
+                            value={amount}
+                            onChange={(e) => setAmount(e.target.value)}
+                        />
+                    </div>
 
-                    {editId && (
+                    <div className="fees-form-actions">
                         <button
-                            className="fees-cancel-btn"
-                            onClick={resetForm}
+                            type="button"
+                            className="fees-add-btn"
+                            onClick={editId !== null ? handleEdit : handleAdd}
                         >
-                            Cancel
+                            {editId !== null ? "Save Changes" : "+ Add Fee"}
                         </button>
-                    )}
+
+                        {editId !== null && (
+                            <button
+                                type="button"
+                                className="fees-cancel-btn"
+                                onClick={resetForm}
+                            >
+                                Cancel
+                            </button>
+                        )}
+                    </div>
+
                 </div>
             </div>
 
+            {/* Fee Records Table */}
             <div className="fees-table-panel">
 
                 <div className="fees-table-heading">
@@ -221,6 +248,7 @@ function Fees() {
 
                 <div className="fees-table-wrapper">
                     <table className="fees-table">
+
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -237,14 +265,20 @@ function Fees() {
                                 filteredFees.map((fee, index) => (
                                     <tr key={fee.id}>
                                         <td>{index + 1}</td>
-                                        <td className="fees-student-name">{fee.name}</td>
+
+                                        <td className="fees-student-name">
+                                            {fee.name}
+                                        </td>
+
                                         <td>{fee.className}</td>
+
                                         <td className="fees-amount">
                                             ₹{fee.amount.toLocaleString("en-IN")}
                                         </td>
 
                                         <td>
                                             <button
+                                                type="button"
                                                 className={
                                                     fee.status === "Paid"
                                                         ? "fee-status paid"
@@ -259,6 +293,7 @@ function Fees() {
                                         <td>
                                             <div className="fees-actions">
                                                 <button
+                                                    type="button"
                                                     className="fees-edit-btn"
                                                     onClick={() => {
                                                         setEditId(fee.id);
@@ -271,6 +306,7 @@ function Fees() {
                                                 </button>
 
                                                 <button
+                                                    type="button"
                                                     className="fees-delete-btn"
                                                     onClick={() => handleDelete(fee.id)}
                                                 >
@@ -288,12 +324,14 @@ function Fees() {
                                 </tr>
                             )}
                         </tbody>
+
                     </table>
                 </div>
 
-                <p className="fees-note">
+                <div className="fees-note">
+                    <span>ⓘ</span>
                     Click on Paid or Pending to update payment status.
-                </p>
+                </div>
 
             </div>
 

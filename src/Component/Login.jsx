@@ -48,6 +48,7 @@ function Login({ onLogin }) {
                 </div>
 
                 <h1>EduCRM</h1>
+
                 <p className="login-subtitle">
                     School Management System
                 </p>
@@ -108,7 +109,7 @@ function Login({ onLogin }) {
                     </div>
 
                     <button type="submit" className="login-button">
-                        Login to Dashboard
+                        Login to Dashboard →
                     </button>
 
                 </form>

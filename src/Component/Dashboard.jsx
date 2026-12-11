@@ -31,6 +31,8 @@ function Dashboard() {
 
     return (
         <div className="dashboard">
+
+            {/* Dashboard Heading */}
             <div className="dashboard-heading">
                 <div>
                     <p className="dashboard-subtitle">OVERVIEW</p>
@@ -43,7 +45,9 @@ function Dashboard() {
                 </div>
             </div>
 
+            {/* Statistics Cards */}
             <div className="dashboard-cards">
+
                 <div className="dashboard-card blue">
                     <div className="card-top">
                         <span>Total Students</span>
@@ -79,45 +83,70 @@ function Dashboard() {
                     <h2>{absentCount}</h2>
                     <p>Students absent</p>
                 </div>
+
             </div>
 
+            {/* Bottom Section */}
             <div className="dashboard-bottom">
+
+                {/* Recent Activity */}
                 <div className="activity-panel">
+
                     <div className="panel-heading">
-                        <h2>Recent Activity</h2>
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>Latest school management updates</p>
+                        </div>
+
                         <span>School Updates</span>
                     </div>
 
-                    {activities.map((activity, index) => (
-                        <div className="activity-item" key={index}>
-                            <div className="activity-icon">
-                                {activity.icon}
-                            </div>
+                    <div className="activity-list">
+                        {activities.map((activity, index) => (
+                            <div className="activity-item" key={index}>
 
-                            <div className="activity-info">
-                                <h4>{activity.title}</h4>
-                                <p>{activity.description}</p>
-                            </div>
+                                <div className="activity-icon">
+                                    {activity.icon}
+                                </div>
 
-                            <span className="activity-time">
-                                {activity.time}
-                            </span>
-                        </div>
-                    ))}
+                                <div className="activity-info">
+                                    <h4>{activity.title}</h4>
+                                    <p>{activity.description}</p>
+                                </div>
+
+                                <span className="activity-time">
+                                    {activity.time}
+                                </span>
+
+                            </div>
+                        ))}
+                    </div>
+
                 </div>
 
+                {/* Welcome Panel */}
                 <div className="welcome-panel">
-                    <div className="welcome-icon">🏫</div>
+
+                    <div className="welcome-icon">
+                        🏫
+                    </div>
+
                     <h2>Welcome to EduCRM</h2>
+
                     <p>
                         Manage students, staff, attendance and fees
                         from one simple dashboard.
                     </p>
+
                     <div className="welcome-footer">
-                        <span>⚡</span> Smart School Management
+                        <span>⚡</span>
+                        Smart School Management
                     </div>
+
                 </div>
+
             </div>
+
         </div>
     );
 }
