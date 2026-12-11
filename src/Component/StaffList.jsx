@@ -1,138 +1,273 @@
+
 import { useState } from "react";
+import "./StaffList.css";
 
 function StaffList() {
-  const principal = { name: "Suchi Sharma", qualification: "M.Ed", experience: "20 Year", };
+  const principal = {
+    name: "Suchi Sharma",
+    qualification: "M.Ed",
+    experience: "20 Year"
+  };
+
   const [staff, setStaff] = useState([
     { id: 1, name: "Amit Tiyagi", subject: "Maths" },
     { id: 2, name: "Neha Singh", subject: "Hindi" },
-    { id: 3, name: "Raj Sir", subject: "Biology" },
+    { id: 3, name: "Raj Sir", subject: "Biology" }
   ]);
 
-  const [name, setName] = useState("")
-  const [add, setAdd] = useState("")
-  const [subject, setSubject] = useState("")
-  const [edit, setEdit] = useState(null)
+  const [name, setName] = useState("");
+  const [add, setAdd] = useState("");
+  const [subject, setSubject] = useState("");
+  const [edit, setEdit] = useState(null);
   const [searchText, setSearchText] = useState("");
 
   function handleAdd() {
     if (!add.trim()) return;
+
     const newTeacher = {
       id: Date.now(),
       name: add.trim(),
-      subject: subject.trim(),
+      subject: subject.trim()
     };
+
     setStaff([newTeacher, ...staff]);
     setAdd("");
     setSubject("");
   }
 
   function handleEdit() {
-    if (!edit) return;
+    if (!edit || !add.trim()) return;
+
     const newList = staff.map((e) => {
       if (e.id === edit) {
-        return { id: e.id, name: add.trim(), subject: subject.trim() }
-      } return e
-    })
+        return {
+          id: e.id,
+          name: add.trim(),
+          subject: subject.trim()
+        };
+      }
+
+      return e;
+    });
+
     setStaff(newList);
     setAdd("");
     setSubject("");
     setEdit(null);
-
   }
 
-  const handleDelete = (id) => {
-    setStaff(staff.filter((e) => e.id !== id))
+  function handleDelete(id) {
+    setStaff(staff.filter((e) => e.id !== id));
+
+    if (edit === id) {
+      setEdit(null);
+      setAdd("");
+      setSubject("");
+    }
   }
 
-  const filterdStaff = staff.filter((t) =>
-    t.name.toLowerCase().includes(searchText.toLowerCase(
-    )))
+  function handleSearch() {
+    setSearchText(name.trim());
+  }
+
+  function handleClear() {
+    setName("");
+    setSearchText("");
+  }
+
+  const filteredStaff = staff.filter((teacher) =>
+    teacher.name.toLowerCase().includes(searchText.toLowerCase())
+  );
 
   return (
-    <div className="bg-gray-900">
+    <div className="staff-page">
 
-      <div style={{ background: "", border: "10px solid #374151", borderRadius: "12px", padding: "16px 20px", marginBottom: "24px" }}>
+      <div className="principal-card">
+        <div className="principal-avatar">👑</div>
 
-        <h1 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: "40px", fontWeight: "bold", color: "", margin: "0 0 8px 0", marginLeft: "30px", }}>
-          👑 Principal: {principal.name}
-        </h1>
+        <div className="principal-details">
+          <span className="principal-label">SCHOOL ADMINISTRATION</span>
+          <h1>Principal: {principal.name}</h1>
 
-        <div style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", display: "flex", gap: "20px", fontSize: "16px", color: "#d1d5db", marginLeft: "40px", }}>
+          <div className="principal-info">
+            <p>
+              Qualification:
+              <strong>{principal.qualification}</strong>
+            </p>
 
-          <p style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", margin: "0" }}>Qualification:
-
-            <span style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", color: "#ffffff", fontWeight: "bold" }}>{principal.qualification}</span>
-
-          </p>
-
-          <p style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", margin: "0" }}>Experience: <span style={{ color: "#ffffff", fontWeight: "bold" }}>{principal.experience}</span></p>
-
+            <p>
+              Experience:
+              <strong>{principal.experience}</strong>
+            </p>
+          </div>
         </div>
       </div>
 
-      <h2 >List Of Teachers ({staff.length})</h2>
-      <input
-        style={{ width: "75%", padding: "4px 10px", height: "30px", borderRadius: "4px", border: "1px solid gray", background: "white", color: "black", outline: "none", fontSize: "13px", boxSizing: "border-box" }}
-        type="text"
-        placeholder="Search..."
-        value={name}
-        onChange={((e) => setName(e.target.value))}
-      />
-      <button
-        style={{ height: "25px", padding: "0 12px", background: "#f87171", marginLeft: "8px", color: "black", borderRadius: "4px", border: "none", cursor: "pointer", fontSize: "13px", fontWeight: "bold" }}
-        onClick={(() => setSearchText(name))}
-      >
-        Search
-      </button>
-      <br />
+      <div className="staff-page-heading">
+        <div>
+          <h2>Staff Management</h2>
+          <p>Manage your school teaching staff</p>
+        </div>
 
-      <input style={{ background: "white", width: "75%", color: "black", text: "bold", padding: "4px 8px", borderRadius: "4px", border: "none", fontSize: "11px", fontWeight: "500", marginTop: "6px", marginBottom: "14px" }} type="text" placeholder="Name" value={add} onChange={((e) => setAdd(e.target.value))} />
-      <p></p>
-
-      <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
-        <input
-          style={{ width: "75%", padding: "4px 10px", height: "30px", borderRadius: "4px", border: "1px solid gray", background: "white", color: "black", outline: "none", fontSize: "13px", boxSizing: "border-box" }}
-          type="text"
-          placeholder="Subject"
-          value={subject}
-          onChange={((e) => setSubject(e.target.value))}
-        />
-        <button
-          style={{ height: "30px", padding: "0 12px", background: "green", color: "black", borderRadius: "4px", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: "bold" }}
-          onClick={edit ? handleEdit : handleAdd}
-        >
-          {edit ? "Save" : "Add"}
-        </button>
+        <div className="staff-count">
+          <span>Total Staff</span>
+          <strong>{staff.length}</strong>
+        </div>
       </div>
 
-      <table className="w-full text-left border-collapse mt-4 text-white">
-        <tr className="border-b border-gray-600 text-gray-300 text-sm">
-          <th>#</th>
-          <th>Name</th>
-          <th>Subject</th>
-          <th>Actions</th>
-        </tr>
-        {filterdStaff.map((teacher, index) => (
-          <tr key={teacher.id}>
-            <td className="p-3">{index + 1}</td>
-            <td className="p-3">{teacher.name}</td>
-            <td className="p-3">{teacher.subject}</td>
-            <td className="p-3">
+      <div className="staff-controls">
 
-              <button style={{ background: "#eab308", color: "black", padding: "4px 8px", borderRadius: "4px", border: "none", cursor: "pointer", fontSize: "11px", fontWeight: "bold", marginRight: "14px" }}
+        <div className="staff-panel">
+          <h3>Search Staff</h3>
+          <p>Find a teacher by name</p>
+
+          <div className="staff-search-row">
+            <input
+              type="text"
+              placeholder="Search teacher name..."
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleSearch();
+              }}
+            />
+
+            <button
+              className="staff-search-btn"
+              onClick={handleSearch}
+            >
+              Search
+            </button>
+
+            <button
+              className="staff-clear-btn"
+              onClick={handleClear}
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div className="staff-panel">
+          <h3>{edit ? "Edit Teacher" : "Add New Teacher"}</h3>
+          <p>{edit ? "Update teacher information" : "Enter teacher details"}</p>
+
+          <div className="staff-form-row">
+            <input
+              type="text"
+              placeholder="Teacher Name"
+              value={add}
+              onChange={(e) => setAdd(e.target.value)}
+            />
+
+            <input
+              type="text"
+              placeholder="Subject"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+            />
+
+            <button
+              className={edit ? "staff-save-btn" : "staff-add-btn"}
+              onClick={edit ? handleEdit : handleAdd}
+            >
+              {edit ? "Save Changes" : "+ Add Staff"}
+            </button>
+
+            {edit && (
+              <button
+                className="staff-cancel-btn"
                 onClick={() => {
-                  setAdd(teacher.name);
-                  setEdit(teacher.id);
-                  setSubject(teacher.subject);
-                }}>Edit</button>
+                  setEdit(null);
+                  setAdd("");
+                  setSubject("");
+                }}
+              >
+                Cancel
+              </button>
+            )}
+          </div>
+        </div>
 
-              <button style={{ background: "red", color: "black", padding: "4px 8px", borderRadius: "4px", border: "none", cursor: "pointer", fontSize: "11px", fontWeight: "bold", marginRight: "14px" }} onClick={() => {
-                handleDelete(teacher.id)
-              }}>Delete</button>
-            </td>
-          </tr>
-        ))}
-      </table>
+      </div>
+
+      <div className="staff-table-panel">
+
+        <div className="staff-table-heading">
+          <div>
+            <h3>List of Teachers</h3>
+            <p>All registered teaching staff members</p>
+          </div>
+
+          <span>{filteredStaff.length} Records</span>
+        </div>
+
+        <div className="staff-table-wrapper">
+          <table className="staff-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Teacher Name</th>
+                <th>Subject</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {filteredStaff.length > 0 ? (
+                filteredStaff.map((teacher, index) => (
+                  <tr key={teacher.id}>
+                    <td>{index + 1}</td>
+
+                    <td>
+                      <div className="teacher-name">
+                        <span className="teacher-avatar">👤</span>
+                        {teacher.name}
+                      </div>
+                    </td>
+
+                    <td>
+                      <span className="subject-badge">
+                        {teacher.subject || "Not specified"}
+                      </span>
+                    </td>
+
+                    <td>
+                      <div className="staff-actions">
+                        <button
+                          className="staff-edit-btn"
+                          onClick={() => {
+                            setAdd(teacher.name);
+                            setEdit(teacher.id);
+                            setSubject(teacher.subject);
+                          }}
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          className="staff-delete-btn"
+                          onClick={() => handleDelete(teacher.id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="4" className="staff-empty">
+                    No staff members found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
     </div>
   );
 }
