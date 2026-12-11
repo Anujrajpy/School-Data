@@ -11,7 +11,7 @@ function Header() {
             </div>
 
             <div className="header-profile">
-                <div className="profile-icon">👤</div>
+                <div className="profile-icon">👨‍💼</div>
                 <div className="profile-info">
                     <h4>Admin</h4>
                     <p>Administrator</p>
