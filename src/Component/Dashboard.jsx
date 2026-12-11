@@ -12,75 +12,98 @@ function Dashboard() {
             icon: "🎓",
             title: "Student Management",
             description: "Student records are available.",
-            time: "Recently"
+            time: "Recently",
+            color: "blue"
         },
         {
             icon: "👨‍🏫",
             title: "Staff Management",
             description: "Staff information is updated.",
-            time: "Recently"
+            time: "Recently",
+            color: "purple"
         },
         {
             icon: "💰",
             title: "Fee Management",
             description: "Fee records are available.",
-            time: "Recently"
+            time: "Recently",
+            color: "green"
         }
     ];
 
     return (
         <div className="dashboard">
 
-            {/* Dashboard Heading */}
+            {/* Page Heading */}
             <div className="dashboard-heading">
                 <div>
-                    <p className="dashboard-subtitle">OVERVIEW</p>
+                    <p className="dashboard-subtitle">SCHOOL OVERVIEW</p>
                     <h1>Dashboard</h1>
-                    <p>Welcome back! Here is your school overview.</p>
+                    <p>Welcome back! Here's what's happening in your school today.</p>
                 </div>
 
                 <div className="dashboard-date">
-                    📅 School Overview
+                    <span>📅</span>
+                    <div>
+                        <small>OVERVIEW</small>
+                        <strong>School Dashboard</strong>
+                    </div>
                 </div>
             </div>
 
-            {/* Statistics Cards */}
+            {/* Statistics */}
             <div className="dashboard-cards">
 
                 <div className="dashboard-card blue">
                     <div className="card-top">
-                        <span>Total Students</span>
-                        <span className="card-icon">🎓</span>
+                        <div>
+                            <p>Total Students</p>
+                            <h2>{totalStudent}</h2>
+                        </div>
+                        <div className="card-icon">🎓</div>
                     </div>
-                    <h2>{totalStudent}</h2>
-                    <p>Registered students</p>
+                    <div className="card-footer">
+                        <span>↗</span> Registered students
+                    </div>
                 </div>
 
                 <div className="dashboard-card purple">
                     <div className="card-top">
-                        <span>Total Staff</span>
-                        <span className="card-icon">👨‍🏫</span>
+                        <div>
+                            <p>Total Staff</p>
+                            <h2>{totalStaff}</h2>
+                        </div>
+                        <div className="card-icon">👨‍🏫</div>
                     </div>
-                    <h2>{totalStaff}</h2>
-                    <p>School staff members</p>
+                    <div className="card-footer">
+                        <span>↗</span> School staff members
+                    </div>
                 </div>
 
                 <div className="dashboard-card green">
                     <div className="card-top">
-                        <span>Present Today</span>
-                        <span className="card-icon">✅</span>
+                        <div>
+                            <p>Present Today</p>
+                            <h2>{presentCount}</h2>
+                        </div>
+                        <div className="card-icon">✓</div>
                     </div>
-                    <h2>{presentCount}</h2>
-                    <p>Students present</p>
+                    <div className="card-footer">
+                        <span>●</span> Students present
+                    </div>
                 </div>
 
                 <div className="dashboard-card orange">
                     <div className="card-top">
-                        <span>Absent Today</span>
-                        <span className="card-icon">📋</span>
+                        <div>
+                            <p>Absent Today</p>
+                            <h2>{absentCount}</h2>
+                        </div>
+                        <div className="card-icon">📋</div>
                     </div>
-                    <h2>{absentCount}</h2>
-                    <p>Students absent</p>
+                    <div className="card-footer">
+                        <span>●</span> Students absent
+                    </div>
                 </div>
 
             </div>
@@ -97,14 +120,14 @@ function Dashboard() {
                             <p>Latest school management updates</p>
                         </div>
 
-                        <span>School Updates</span>
+                        <span className="activity-label">Activity</span>
                     </div>
 
                     <div className="activity-list">
                         {activities.map((activity, index) => (
                             <div className="activity-item" key={index}>
 
-                                <div className="activity-icon">
+                                <div className={`activity-icon ${activity.color}`}>
                                     {activity.icon}
                                 </div>
 
@@ -126,16 +149,19 @@ function Dashboard() {
                 {/* Welcome Panel */}
                 <div className="welcome-panel">
 
-                    <div className="welcome-icon">
-                        🏫
+                    <div className="welcome-top">
+                        <span className="welcome-icon">🏫</span>
+                        <span className="welcome-badge">EDUCRM</span>
                     </div>
 
                     <h2>Welcome to EduCRM</h2>
 
                     <p>
                         Manage students, staff, attendance and fees
-                        from one simple dashboard.
+                        from one simple school management dashboard.
                     </p>
+
+                    <div className="welcome-divider"></div>
 
                     <div className="welcome-footer">
                         <span>⚡</span>
