@@ -1,0 +1,543 @@
+
+.reports-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    color: #e5e7eb;
+}
+
+.reports-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.reports-label {
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.reports-header h2 {
+    color: white;
+    font-size: 27px;
+    margin: 7px 0;
+}
+
+.reports-header p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.report-add-btn {
+    padding: 12px 17px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.report-add-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Statistics */
+.reports-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.report-stat-card {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 22px;
+    background: #111c35;
+    border: 1px solid #263653;
+    border-top: 3px solid #3b82f6;
+    border-radius: 13px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.report-stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #3b82f6;
+}
+
+.report-stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+.report-stat-card h3 {
+    color: white;
+    font-size: 25px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.report-stat-card span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.report-stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e3a5f;
+    border-radius: 12px;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.total-salary {
+    border-top-color: #3b82f6;
+}
+
+.average-salary {
+    border-top-color: #22c55e;
+}
+
+.highest-salary {
+    border-top-color: #f59e0b;
+}
+
+/* Overview */
+.reports-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px;
+    background: #111c35;
+    border: 1px solid #263653;
+    border-radius: 12px;
+}
+
+.reports-overview div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reports-overview div + div {
+    border-left: 1px solid #263653;
+    padding-left: 20px;
+}
+
+.reports-overview span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.reports-overview strong {
+    color: #60a5fa;
+    font-size: 19px;
+}
+
+/* Teacher Records */
+.teacher-report-panel {
+    background: #111c35;
+    border: 1px solid #263653;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.teacher-report-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid #263653;
+}
+
+.teacher-report-heading h3 {
+    color: white;
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.teacher-report-heading p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.teacher-report-heading > span {
+    color: #93c5fd;
+    background: #1e3a5f;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* Search */
+.teacher-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    margin: 17px 20px;
+    padding: 0 13px;
+    background: #0b1329;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.teacher-search:focus-within {
+    border-color: #3b82f6;
+}
+
+.teacher-search span {
+    font-size: 15px;
+}
+
+.teacher-search input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.teacher-search input::placeholder {
+    color: #64748b;
+}
+
+/* Teacher Cards */
+.teacher-report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 0 20px 20px;
+}
+
+.teacher-report-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    background: #0b1329;
+    border: 1px solid #263653;
+    border-radius: 11px;
+    transition: 0.3s;
+}
+
+.teacher-report-card:hover {
+    border-color: #3b82f6;
+    background: #142442;
+}
+
+.teacher-report-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.teacher-report-avatar {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e3a5f;
+    border-radius: 50%;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.teacher-report-info h3 {
+    color: white;
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.teacher-report-info p {
+    color: #60a5fa;
+    font-size: 12px;
+    margin: 0 0 5px;
+}
+
+.teacher-report-info span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.teacher-report-right {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.teacher-report-right h3 {
+    color: #4ade80;
+    font-size: 20px;
+    margin: 0 0 5px;
+}
+
+.teacher-report-right p {
+    color: #94a3b8;
+    font-size: 11px;
+    margin: 0 0 9px;
+}
+
+.efficiency-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    color: #93c5fd;
+    background: #1e3a5f;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.reports-empty {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Modal */
+.report-modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.report-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 23px;
+    background: #111c35;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #263653;
+    margin-bottom: 18px;
+}
+
+.modal-heading h3 {
+    color: white;
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.modal-heading p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.modal-close-btn {
+    width: 32px;
+    height: 32px;
+    background: #263653;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-close-btn:hover {
+    background: #dc2626;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-input-group label {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.modal-input-group input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    background: #0b1329;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+.modal-input-group input:focus {
+    border-color: #3b82f6;
+}
+
+.modal-input-group input::placeholder {
+    color: #64748b;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.modal-cancel-btn,
+.modal-save-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-cancel-btn {
+    color: white;
+    background: #475569;
+}
+
+.modal-cancel-btn:hover {
+    background: #334155;
+}
+
+.modal-save-btn {
+    color: white;
+    background: #16a34a;
+}
+
+.modal-save-btn:hover {
+    background: #15803d;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .reports-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .highest-salary {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .reports-page {
+        gap: 17px;
+    }
+
+    .reports-header h2 {
+        font-size: 21px;
+    }
+
+    .reports-header p {
+        font-size: 11px;
+    }
+
+    .reports-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .highest-salary {
+        grid-column: auto;
+    }
+
+    .report-stat-card {
+        padding: 17px;
+    }
+
+    .reports-overview {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .reports-overview div + div {
+        border-left: none;
+        border-top: 1px solid #263653;
+        padding: 15px 0 0;
+    }
+
+    .teacher-report-heading {
+        padding: 15px;
+    }
+
+    .teacher-search {
+        margin: 13px;
+    }
+
+    .teacher-report-list {
+        padding: 0 13px 13px;
+    }
+
+    .teacher-report-card {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .teacher-report-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .teacher-report-info h3 {
+        font-size: 13px;
+    }
+
+    .teacher-report-right h3 {
+        font-size: 16px;
+    }
+
+    .efficiency-badge {
+        font-size: 9px;
+        padding: 5px 7px;
+    }
+}
