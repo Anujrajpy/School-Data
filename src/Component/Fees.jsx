@@ -3,115 +3,203 @@ import { useState } from "react";
 import "./Fees.css";
 
 function Fees() {
-    const [feesData, setFeesData] = useState([
-        { id: 1, name: "Amit Tiyagi", class: "10th", amount: "15000", status: "Paid" },
-        { id: 2, name: "Anmol Rana", class: "7th", amount: "10000", status: "Pending" },
-        { id: 3, name: "Pankaj Kumar", class: "7th", amount: "10000", status: "Paid" },
-        { id: 4, name: "Amit Pandit", class: "10th", amount: "15000", status: "Pending" },
-        { id: 5, name: "Vikash Kumar", class: "8th", amount: "12000", status: "Pending" },
-        { id: 6, name: "Mohan", class: "8th", amount: "12000", status: "Paid" },
-        { id: 7, name: "Ram Sharma", class: "9th", amount: "14000", status: "Pending" },
-        { id: 8, name: "Vinit", class: "9th", amount: "14000", status: "Pending" },
-        { id: 9, name: "Om Sharma", class: "10th", amount: "15000", status: "Paid" },
-        { id: 10, name: "Sagar Malik", class: "10th", amount: "15000", status: "Paid" }
+    const [fees, setFees] = useState([
+        { id: 1, name: "Rahul Kumar", className: "10th", amount: 15000, status: "Paid" },
+        { id: 2, name: "Priya Sharma", className: "9th", amount: 12000, status: "Pending" },
+        { id: 3, name: "Aman Singh", className: "8th", amount: 10000, status: "Paid" },
+        { id: 4, name: "Neha Verma", className: "10th", amount: 15000, status: "Pending" },
+        { id: 5, name: "Rohit Gupta", className: "7th", amount: 9000, status: "Paid" },
+        { id: 6, name: "Anjali Raj", className: "9th", amount: 12000, status: "Pending" },
+        { id: 7, name: "Vikas Kumar", className: "8th", amount: 10000, status: "Paid" },
+        { id: 8, name: "Simran Kaur", className: "10th", amount: 15000, status: "Pending" },
+        { id: 9, name: "Karan Malik", className: "7th", amount: 9000, status: "Paid" },
+        { id: 10, name: "Pooja Yadav", className: "9th", amount: 12000, status: "Pending" }
     ]);
 
+    const [name, setName] = useState("");
+    const [className, setClassName] = useState("");
+    const [amount, setAmount] = useState("");
     const [searchText, setSearchText] = useState("");
+    const [editId, setEditId] = useState(null);
 
-    const toggleFeesStatus = (id) => {
-        const update = feesData.map((s) => {
-            if (s.id === id) {
-                const newState = s.status === "Paid" ? "Pending" : "Paid";
-                return { ...s, status: newState };
-            }
+    function handleAdd() {
+        if (!name.trim() || !className.trim() || !amount || Number(amount) <= 0) {
+            alert("Please enter valid student details and fee amount.");
+            return;
+        }
 
-            return s;
-        });
+        const newFee = {
+            id: Date.now(),
+            name: name.trim(),
+            className: className.trim(),
+            amount: Number(amount),
+            status: "Pending"
+        };
 
-        setFeesData(update);
-    };
+        setFees((prev) => [newFee, ...prev]);
+        resetForm();
+    }
 
-    const paidCount = feesData.filter((f) => f.status === "Paid").length;
-    const pendingCount = feesData.length - paidCount;
+    function handleEdit() {
+        if (!name.trim() || !className.trim() || !amount || Number(amount) <= 0) {
+            alert("Please enter valid student details and fee amount.");
+            return;
+        }
 
-    const totalFees = feesData.reduce(
-        (total, s) => total + Number(s.amount),
+        setFees((prev) =>
+            prev.map((fee) =>
+                fee.id === editId
+                    ? {
+                        ...fee,
+                        name: name.trim(),
+                        className: className.trim(),
+                        amount: Number(amount)
+                    }
+                    : fee
+            )
+        );
+
+        resetForm();
+    }
+
+    function handleDelete(id) {
+        setFees((prev) => prev.filter((fee) => fee.id !== id));
+
+        if (editId === id) {
+            resetForm();
+        }
+    }
+
+    function toggleStatus(id) {
+        setFees((prev) =>
+            prev.map((fee) =>
+                fee.id === id
+                    ? {
+                        ...fee,
+                        status: fee.status === "Paid" ? "Pending" : "Paid"
+                    }
+                    : fee
+            )
+        );
+    }
+
+    function resetForm() {
+        setName("");
+        setClassName("");
+        setAmount("");
+        setEditId(null);
+    }
+
+    const filteredFees = fees.filter((fee) =>
+        fee.name.toLowerCase().includes(searchText.toLowerCase())
+    );
+
+    const paidFees = fees.filter((fee) => fee.status === "Paid");
+    const pendingFees = fees.filter((fee) => fee.status === "Pending");
+
+    const totalCollected = paidFees.reduce(
+        (total, fee) => total + fee.amount,
         0
     );
 
-    const collectedFees = feesData
-        .filter((s) => s.status === "Paid")
-        .reduce((total, s) => total + Number(s.amount), 0);
-
-    const pendingFees = totalFees - collectedFees;
-
-    const filteredFees = feesData.filter((s) =>
-        `${s.name} ${s.class}`.toLowerCase().includes(searchText.toLowerCase())
+    const totalPending = pendingFees.reduce(
+        (total, fee) => total + fee.amount,
+        0
     );
 
     return (
         <div className="fees-page">
 
-            <div className="fees-header">
+            <div className="fees-heading">
                 <div>
-                    <span className="fees-label">FINANCE MANAGEMENT</span>
-                    <h2>Fees Management</h2>
-                    <p>Manage student fees and payment records</p>
+                    <span>FINANCE MANAGEMENT</span>
+                    <h1>Fees Management</h1>
+                    <p>Track student fee payments and pending balances.</p>
                 </div>
 
-                <div className="fees-total-badge">
-                    <span>Total Records</span>
-                    <strong>{feesData.length}</strong>
+                <div className="fees-total-count">
+                    Total Records
+                    <strong>{fees.length}</strong>
                 </div>
             </div>
 
             <div className="fees-stats">
 
-                <div className="fees-stat-card total-fees">
+                <div className="fees-stat-card">
+                    <div className="fees-stat-icon blue-icon">💰</div>
                     <div>
-                        <p>Total Fees</p>
-                        <h3>₹{totalFees.toLocaleString("en-IN")}</h3>
+                        <p>Total Collected</p>
+                        <h2>₹{totalCollected.toLocaleString("en-IN")}</h2>
                     </div>
-                    <span>💰</span>
                 </div>
 
-                <div className="fees-stat-card collected-fees">
-                    <div>
-                        <p>Collected Fees</p>
-                        <h3>₹{collectedFees.toLocaleString("en-IN")}</h3>
-                    </div>
-                    <span>✅</span>
-                </div>
-
-                <div className="fees-stat-card pending-fees">
-                    <div>
-                        <p>Pending Fees</p>
-                        <h3>₹{pendingFees.toLocaleString("en-IN")}</h3>
-                    </div>
-                    <span>⌛</span>
-                </div>
-
-                <div className="fees-stat-card paid-students">
+                <div className="fees-stat-card">
+                    <div className="fees-stat-icon green-icon">✅</div>
                     <div>
                         <p>Paid Students</p>
-                        <h3>{paidCount} / {feesData.length}</h3>
+                        <h2>{paidFees.length}</h2>
                     </div>
-                    <span>🎓</span>
+                </div>
+
+                <div className="fees-stat-card">
+                    <div className="fees-stat-icon orange-icon">⏳</div>
+                    <div>
+                        <p>Pending Amount</p>
+                        <h2>₹{totalPending.toLocaleString("en-IN")}</h2>
+                    </div>
+                </div>
+
+                <div className="fees-stat-card">
+                    <div className="fees-stat-icon red-icon">📋</div>
+                    <div>
+                        <p>Pending Students</p>
+                        <h2>{pendingFees.length}</h2>
+                    </div>
                 </div>
 
             </div>
 
-            <div className="fees-summary">
-                <div className="summary-item">
-                    <span className="summary-dot paid-dot"></span>
-                    <p>Paid Students</p>
-                    <strong>{paidCount}</strong>
-                </div>
+            <div className="fees-form-panel">
+                <h3>{editId ? "Edit Fee Record" : "Add Fee Record"}</h3>
 
-                <div className="summary-item">
-                    <span className="summary-dot pending-dot"></span>
-                    <p>Pending Students</p>
-                    <strong>{pendingCount}</strong>
+                <div className="fees-form">
+                    <input
+                        type="text"
+                        placeholder="Student Name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Class (e.g. 10th)"
+                        value={className}
+                        onChange={(e) => setClassName(e.target.value)}
+                    />
+
+                    <input
+                        type="number"
+                        min="1"
+                        placeholder="Fee Amount"
+                        value={amount}
+                        onChange={(e) => setAmount(e.target.value)}
+                    />
+
+                    <button
+                        className="fees-add-btn"
+                        onClick={editId ? handleEdit : handleAdd}
+                    >
+                        {editId ? "Save Changes" : "+ Add Fee"}
+                    </button>
+
+                    {editId && (
+                        <button
+                            className="fees-cancel-btn"
+                            onClick={resetForm}
+                        >
+                            Cancel
+                        </button>
+                    )}
                 </div>
             </div>
 
@@ -119,18 +207,13 @@ function Fees() {
 
                 <div className="fees-table-heading">
                     <div>
-                        <h3>Student Fee Records</h3>
-                        <p>View and update student payment status</p>
+                        <h3>Fee Records</h3>
+                        <p>Manage student fee details and payment status.</p>
                     </div>
 
-                    <span>{filteredFees.length} Records</span>
-                </div>
-
-                <div className="fees-search">
-                    <span>🔍</span>
                     <input
                         type="text"
-                        placeholder="Search by student name or class..."
+                        placeholder="Search student..."
                         value={searchText}
                         onChange={(e) => setSearchText(e.target.value)}
                     />
@@ -138,7 +221,6 @@ function Fees() {
 
                 <div className="fees-table-wrapper">
                     <table className="fees-table">
-
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -146,48 +228,55 @@ function Fees() {
                                 <th>Class</th>
                                 <th>Fee Amount</th>
                                 <th>Payment Status</th>
-                                <th>Action</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             {filteredFees.length > 0 ? (
-                                filteredFees.map((s, index) => (
-                                    <tr key={s.id}>
+                                filteredFees.map((fee, index) => (
+                                    <tr key={fee.id}>
                                         <td>{index + 1}</td>
-
-                                        <td>
-                                            <div className="fee-student-name">
-                                                <span className="fee-avatar">
-                                                    {s.name.charAt(0)}
-                                                </span>
-                                                <strong>{s.name}</strong>
-                                            </div>
-                                        </td>
-
-                                        <td>
-                                            <span className="fee-class">
-                                                Class {s.class}
-                                            </span>
-                                        </td>
-
-                                        <td className="fee-amount">
-                                            ₹{Number(s.amount).toLocaleString("en-IN")}
-                                        </td>
-
-                                        <td>
-                                            <span className={`fee-status ${s.status === "Paid" ? "fee-paid" : "fee-pending"}`}>
-                                                {s.status}
-                                            </span>
+                                        <td className="fees-student-name">{fee.name}</td>
+                                        <td>{fee.className}</td>
+                                        <td className="fees-amount">
+                                            ₹{fee.amount.toLocaleString("en-IN")}
                                         </td>
 
                                         <td>
                                             <button
-                                                className={`fee-action-btn ${s.status === "Paid" ? "make-pending" : "make-paid"}`}
-                                                onClick={() => toggleFeesStatus(s.id)}
+                                                className={
+                                                    fee.status === "Paid"
+                                                        ? "fee-status paid"
+                                                        : "fee-status pending"
+                                                }
+                                                onClick={() => toggleStatus(fee.id)}
                                             >
-                                                {s.status === "Paid" ? "Mark Pending" : "Mark Paid"}
+                                                {fee.status}
                                             </button>
+                                        </td>
+
+                                        <td>
+                                            <div className="fees-actions">
+                                                <button
+                                                    className="fees-edit-btn"
+                                                    onClick={() => {
+                                                        setEditId(fee.id);
+                                                        setName(fee.name);
+                                                        setClassName(fee.className);
+                                                        setAmount(String(fee.amount));
+                                                    }}
+                                                >
+                                                    Edit
+                                                </button>
+
+                                                <button
+                                                    className="fees-delete-btn"
+                                                    onClick={() => handleDelete(fee.id)}
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
                                         </td>
                                     </tr>
                                 ))
@@ -199,9 +288,12 @@ function Fees() {
                                 </tr>
                             )}
                         </tbody>
-
                     </table>
                 </div>
+
+                <p className="fees-note">
+                    Click on Paid or Pending to update payment status.
+                </p>
 
             </div>
 

@@ -1,276 +1,221 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Reports.css";
 
 function Reports() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [tName, setTName] = useState("");
-    const [tSalary, setTSalary] = useState("");
-    const [tStudent, setTStudent] = useState("");
-    const [searchText, setSearchText] = useState("");
+    const [reportType, setReportType] = useState("All");
 
-    const [teachers, setTeacher] = useState([
-        { id: 1, name: "Amit Tiyagi", subject: "Maths", students: 12, salary: 40000, efficiency: 0.5 },
-        { id: 2, name: "Neha Singh", subject: "Hindi", students: 15, salary: 30000, efficiency: 0.5 },
-        { id: 3, name: "Raj Sir", subject: "Biology", students: 8, salary: 20000, efficiency: 0.4 }
-    ]);
+    const studentData = [
+        { id: 1, name: "Rahul Kumar", className: "10th", attendance: "Present", fee: "Paid" },
+        { id: 2, name: "Priya Sharma", className: "9th", attendance: "Absent", fee: "Pending" },
+        { id: 3, name: "Aman Singh", className: "8th", attendance: "Present", fee: "Paid" },
+        { id: 4, name: "Neha Verma", className: "10th", attendance: "Present", fee: "Pending" },
+        { id: 5, name: "Rohit Gupta", className: "7th", attendance: "Absent", fee: "Paid" }
+    ];
 
-    function handleAddReport() {
-        if (!tName.trim() || !tSalary || tStudent === "") return;
+    const reports = [
+        { id: 1, title: "Student Report", description: "Student records and class information", icon: "🎓", value: "10", label: "Students", type: "Students" },
+        { id: 2, title: "Staff Report", description: "School teaching staff information", icon: "👨‍🏫", value: "3", label: "Staff Members", type: "Staff" },
+        { id: 3, title: "Attendance Report", description: "Daily student attendance overview", icon: "📋", value: "0", label: "Present Today", type: "Attendance" },
+        { id: 4, title: "Fees Report", description: "Student fee payment overview", icon: "💰", value: "5", label: "Paid Records", type: "Fees" }
+    ];
 
-        if (Number(tSalary) <= 0 || Number(tStudent) < 0) return;
+    const filteredReports =
+        reportType === "All"
+            ? reports
+            : reports.filter((report) => report.type === reportType);
 
-        const newTeacher = {
-            id: Date.now(),
-            name: tName.trim(),
-            salary: Number(tSalary),
-            students: Number(tStudent),
-            subject: "General",
-            efficiency: 0.5
-        };
+    const presentCount = studentData.filter(
+        (student) => student.attendance === "Present"
+    ).length;
 
-        setTeacher([newTeacher, ...teachers]);
+    const absentCount = studentData.filter(
+        (student) => student.attendance === "Absent"
+    ).length;
 
-        setIsOpen(false);
-        setTName("");
-        setTStudent("");
-        setTSalary("");
-    }
+    const paidCount = studentData.filter(
+        (student) => student.fee === "Paid"
+    ).length;
 
-    function handleClose() {
-        setIsOpen(false);
-        setTName("");
-        setTStudent("");
-        setTSalary("");
-    }
-
-    const totalSalary = teachers.reduce(
-        (total, teacher) => total + Number(teacher.salary),
-        0
-    );
-
-    const averageSalary = teachers.length > 0
-        ? Math.round(totalSalary / teachers.length)
-        : 0;
-
-    const highestSalary = teachers.length > 0
-        ? Math.max(...teachers.map((teacher) => Number(teacher.salary)))
-        : 0;
-
-    const totalStudents = teachers.reduce(
-        (total, teacher) => total + Number(teacher.students),
-        0
-    );
-
-    const filteredTeachers = teachers.filter((teacher) =>
-        `${teacher.name} ${teacher.subject}`
-            .toLowerCase()
-            .includes(searchText.toLowerCase())
-    );
+    const pendingCount = studentData.filter(
+        (student) => student.fee === "Pending"
+    ).length;
 
     return (
         <div className="reports-page">
 
-            <div className="reports-header">
+            <div className="reports-heading">
                 <div>
-                    <span className="reports-label">FINANCIAL REPORTS</span>
-                    <h2>Teachers Salaries</h2>
-                    <p>Calculate and manage teacher compensation</p>
+                    <span>ANALYTICS & REPORTS</span>
+                    <h1>Reports</h1>
+                    <p>View your school management reports and summaries.</p>
                 </div>
 
-                <button
-                    className="report-add-btn"
-                    onClick={() => setIsOpen(true)}
+                <div className="reports-date">
+                    📊 School Overview
+                </div>
+            </div>
+
+            <div className="reports-filter">
+                <label>Filter Reports</label>
+
+                <select
+                    value={reportType}
+                    onChange={(e) => setReportType(e.target.value)}
                 >
-                    + Add Salary Record
-                </button>
+                    <option value="All">All Reports</option>
+                    <option value="Students">Student Report</option>
+                    <option value="Staff">Staff Report</option>
+                    <option value="Attendance">Attendance Report</option>
+                    <option value="Fees">Fees Report</option>
+                </select>
             </div>
 
-            <div className="reports-stats">
-
-                <div className="report-stat-card total-salary">
-                    <div>
-                        <p>Total Salary</p>
-                        <h3>₹{totalSalary.toLocaleString("en-IN")}</h3>
-                        <span>Monthly payroll</span>
-                    </div>
-                    <div className="report-stat-icon">💰</div>
-                </div>
-
-                <div className="report-stat-card average-salary">
-                    <div>
-                        <p>Average Salary</p>
-                        <h3>₹{averageSalary.toLocaleString("en-IN")}</h3>
-                        <span>Per teacher</span>
-                    </div>
-                    <div className="report-stat-icon">📊</div>
-                </div>
-
-                <div className="report-stat-card highest-salary">
-                    <div>
-                        <p>Highest Salary</p>
-                        <h3>₹{highestSalary.toLocaleString("en-IN")}</h3>
-                        <span>Top earner</span>
-                    </div>
-                    <div className="report-stat-icon">🏆</div>
-                </div>
-
-            </div>
-
-            <div className="reports-overview">
-                <div>
-                    <span>Total Teachers</span>
-                    <strong>{teachers.length}</strong>
-                </div>
-
-                <div>
-                    <span>Total Students</span>
-                    <strong>{totalStudents}</strong>
-                </div>
-
-                <div>
-                    <span>Monthly Payroll</span>
-                    <strong>₹{totalSalary.toLocaleString("en-IN")}</strong>
-                </div>
-            </div>
-
-            <div className="teacher-report-panel">
-
-                <div className="teacher-report-heading">
-                    <div>
-                        <h3>Teacher Salary Details</h3>
-                        <p>Complete teacher compensation records</p>
-                    </div>
-
-                    <span>{filteredTeachers.length} Records</span>
-                </div>
-
-                <div className="teacher-search">
-                    <span>🔍</span>
-                    <input
-                        type="text"
-                        placeholder="Search teacher name or subject..."
-                        value={searchText}
-                        onChange={(e) => setSearchText(e.target.value)}
-                    />
-                </div>
-
-                <div className="teacher-report-list">
-
-                    {filteredTeachers.length > 0 ? (
-                        filteredTeachers.map((teacher) => (
-                            <div className="teacher-report-card" key={teacher.id}>
-
-                                <div className="teacher-report-left">
-                                    <div className="teacher-report-avatar">
-                                        👨‍🏫
-                                    </div>
-
-                                    <div className="teacher-report-info">
-                                        <h3>{teacher.name}</h3>
-                                        <p>{teacher.subject} Teacher</p>
-                                        <span>{teacher.students} Students</span>
-                                    </div>
-                                </div>
-
-                                <div className="teacher-report-right">
-                                    <h3>
-                                        ₹{Number(teacher.salary).toLocaleString("en-IN")}
-                                    </h3>
-
-                                    <p>Per Month</p>
-
-                                    <span className="efficiency-badge">
-                                        {Math.round(teacher.efficiency * 100)}% Efficiency
-                                    </span>
-                                </div>
-
-                            </div>
-                        ))
-                    ) : (
-                        <div className="reports-empty">
-                            No teacher records found.
-                        </div>
-                    )}
-
-                </div>
-
-            </div>
-
-            {isOpen && (
-                <div className="report-modal-overlay">
-                    <div className="report-modal">
-
-                        <div className="modal-heading">
-                            <div>
-                                <h3>Add Salary Record</h3>
-                                <p>Enter new teacher salary details</p>
+            <div className="reports-grid">
+                {filteredReports.map((report) => (
+                    <div className="report-card" key={report.id}>
+                        <div className="report-card-top">
+                            <div className="report-icon">
+                                {report.icon}
                             </div>
 
-                            <button
-                                className="modal-close-btn"
-                                onClick={handleClose}
-                            >
-                                ×
-                            </button>
+                            <span className="report-tag">
+                                {report.type}
+                            </span>
                         </div>
 
-                        <div className="modal-form">
+                        <h3>{report.title}</h3>
+                        <p>{report.description}</p>
 
-                            <div className="modal-input-group">
-                                <label>Teacher Name</label>
-                                <input
-                                    type="text"
-                                    placeholder="Enter teacher name"
-                                    value={tName}
-                                    onChange={(e) => setTName(e.target.value)}
-                                />
-                            </div>
-
-                            <div className="modal-input-group">
-                                <label>Monthly Salary (₹)</label>
-                                <input
-                                    type="number"
-                                    min="1"
-                                    placeholder="Enter salary"
-                                    value={tSalary}
-                                    onChange={(e) => setTSalary(e.target.value)}
-                                />
-                            </div>
-
-                            <div className="modal-input-group">
-                                <label>Students Count</label>
-                                <input
-                                    type="number"
-                                    min="0"
-                                    step="1"
-                                    placeholder="Enter students count"
-                                    value={tStudent}
-                                    onChange={(e) => setTStudent(e.target.value)}
-                                />
-                            </div>
-
-                            <div className="modal-buttons">
-                                <button
-                                    className="modal-cancel-btn"
-                                    onClick={handleClose}
-                                >
-                                    Cancel
-                                </button>
-
-                                <button
-                                    className="modal-save-btn"
-                                    onClick={handleAddReport}
-                                >
-                                    Save Record
-                                </button>
-                            </div>
-
+                        <div className="report-card-bottom">
+                            <strong>{report.value}</strong>
+                            <span>{report.label}</span>
                         </div>
+                    </div>
+                ))}
+            </div>
 
+            <div className="reports-summary">
+                <div className="reports-section-heading">
+                    <div>
+                        <h2>Attendance Summary</h2>
+                        <p>Sample student attendance overview</p>
+                    </div>
+                    <span>Today</span>
+                </div>
+
+                <div className="summary-progress">
+                    <div className="summary-progress-label">
+                        <span>Present Students</span>
+                        <strong>{presentCount}</strong>
+                    </div>
+
+                    <div className="summary-track">
+                        <div
+                            className="summary-fill present-fill"
+                            style={{
+                                width: `${studentData.length ? (presentCount / studentData.length) * 100 : 0}%`
+                            }}
+                        />
                     </div>
                 </div>
-            )}
+
+                <div className="summary-progress">
+                    <div className="summary-progress-label">
+                        <span>Absent Students</span>
+                        <strong>{absentCount}</strong>
+                    </div>
+
+                    <div className="summary-track">
+                        <div
+                            className="summary-fill absent-fill"
+                            style={{
+                                width: `${studentData.length ? (absentCount / studentData.length) * 100 : 0}%`
+                            }}
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <div className="reports-summary">
+                <div className="reports-section-heading">
+                    <div>
+                        <h2>Fee Summary</h2>
+                        <p>Sample student fee payment overview</p>
+                    </div>
+                    <span>Overview</span>
+                </div>
+
+                <div className="fee-summary-grid">
+                    <div className="fee-summary-item">
+                        <span className="fee-summary-icon paid-icon">✓</span>
+                        <div>
+                            <p>Paid Records</p>
+                            <h3>{paidCount}</h3>
+                        </div>
+                    </div>
+
+                    <div className="fee-summary-item">
+                        <span className="fee-summary-icon pending-icon">!</span>
+                        <div>
+                            <p>Pending Records</p>
+                            <h3>{pendingCount}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="reports-table-panel">
+                <div className="reports-section-heading">
+                    <div>
+                        <h2>Student Report Details</h2>
+                        <p>Sample student records</p>
+                    </div>
+                    <span>{studentData.length} Records</span>
+                </div>
+
+                <div className="reports-table-wrapper">
+                    <table className="reports-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Attendance</th>
+                                <th>Fee Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {studentData.map((student, index) => (
+                                <tr key={student.id}>
+                                    <td>{index + 1}</td>
+                                    <td>{student.name}</td>
+                                    <td>{student.className}</td>
+                                    <td>
+                                        <span className={
+                                            student.attendance === "Present"
+                                                ? "report-status report-present"
+                                                : "report-status report-absent"
+                                        }>
+                                            {student.attendance}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span className={
+                                            student.fee === "Paid"
+                                                ? "report-status report-paid"
+                                                : "report-status report-pending"
+                                        }>
+                                            {student.fee}
+                                        </span>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
         </div>
     );

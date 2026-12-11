@@ -1,43 +1,285 @@
 
-import React from "react";
-import { NavLink } from "react-router-dom";
-import "./Sidebar.css";
+import { useState } from "react";
+import "./StaffList.css";
 
-function Sidebar({ onLogout }) {
+function StaffList() {
+    const principal = {
+        name: "Suchi Sharma",
+        qualification: "M.Ed",
+        experience: "20 Year"
+    };
+
+    const [staff, setStaff] = useState([
+        { id: 1, name: "Amit Tiyagi", subject: "Maths" },
+        { id: 2, name: "Neha Singh", subject: "Hindi" },
+        { id: 3, name: "Raj Sir", subject: "Biology" }
+    ]);
+
+    const [name, setName] = useState("");
+    const [add, setAdd] = useState("");
+    const [subject, setSubject] = useState("");
+    const [edit, setEdit] = useState(null);
+    const [searchText, setSearchText] = useState("");
+
+    function handleAdd() {
+        if (!add.trim() || !subject.trim()) return;
+
+        const newTeacher = {
+            id: Date.now(),
+            name: add.trim(),
+            subject: subject.trim()
+        };
+
+        setStaff([newTeacher, ...staff]);
+        setAdd("");
+        setSubject("");
+    }
+
+    function handleEdit() {
+        if (!edit || !add.trim() || !subject.trim()) return;
+
+        const newList = staff.map((teacher) => {
+            if (teacher.id === edit) {
+                return {
+                    ...teacher,
+                    name: add.trim(),
+                    subject: subject.trim()
+                };
+            }
+
+            return teacher;
+        });
+
+        setStaff(newList);
+        setAdd("");
+        setSubject("");
+        setEdit(null);
+    }
+
+    function handleDelete(id) {
+        setStaff(staff.filter((teacher) => teacher.id !== id));
+
+        if (edit === id) {
+            setEdit(null);
+            setAdd("");
+            setSubject("");
+        }
+    }
+
+    function handleSearch() {
+        setSearchText(name.trim());
+    }
+
+    function handleClear() {
+        setName("");
+        setSearchText("");
+    }
+
+    const filteredStaff = staff.filter((teacher) =>
+        teacher.name.toLowerCase().includes(searchText.toLowerCase())
+    );
+
     return (
-        <aside className="sidebar">
-            <div>
-                <div className="sidebar-brand">
-                    <div className="sidebar-logo-icon">🎓</div>
-                    <div>
-                        <h2>EduCRM</h2>
-                        <p>School Portal</p>
+        <div className="staff-page">
+
+            <div className="principal-card">
+                <div className="principal-avatar">👑</div>
+
+                <div className="principal-details">
+                    <span className="principal-label">
+                        SCHOOL ADMINISTRATION
+                    </span>
+
+                    <h1>Principal: {principal.name}</h1>
+
+                    <div className="principal-info">
+                        <p>
+                            Qualification:
+                            <strong>{principal.qualification}</strong>
+                        </p>
+
+                        <p>
+                            Experience:
+                            <strong>{principal.experience}</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div className="staff-page-heading">
+                <div>
+                    <h2>Staff Management</h2>
+                    <p>Manage your school teaching staff</p>
+                </div>
+
+                <div className="staff-count">
+                    <span>Total Staff</span>
+                    <strong>{staff.length}</strong>
+                </div>
+            </div>
+
+            <div className="staff-controls">
+
+                <div className="staff-panel">
+                    <h3>Search Staff</h3>
+                    <p>Find a teacher by name</p>
+
+                    <div className="staff-search-row">
+                        <input
+                            type="text"
+                            placeholder="Search teacher name..."
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") handleSearch();
+                            }}
+                        />
+
+                        <button
+                            className="staff-search-btn"
+                            onClick={handleSearch}
+                        >
+                            Search
+                        </button>
+
+                        <button
+                            className="staff-clear-btn"
+                            onClick={handleClear}
+                        >
+                            Clear
+                        </button>
                     </div>
                 </div>
 
-                <p className="sidebar-menu-title">MAIN MENU</p>
+                <div className="staff-panel">
+                    <h3>{edit ? "Edit Teacher" : "Add New Teacher"}</h3>
 
-                <nav className="sidebar-links">
-                    <NavLink to="/" end>📊 <span>Dashboard</span></NavLink>
-                    <NavLink to="/staff">👨‍🏫 <span>Staff</span></NavLink>
-                    <NavLink to="/students">👨‍🎓 <span>Students</span></NavLink>
-                    <NavLink to="/fees">💰 <span>Fees</span></NavLink>
-                    <NavLink to="/reports">📈 <span>Reports</span></NavLink>
-                </nav>
-            </div>
+                    <p>
+                        {edit
+                            ? "Update teacher information"
+                            : "Enter teacher details"}
+                    </p>
 
-            <div className="sidebar-bottom">
-                <div className="sidebar-signature">
-                    <p>Developed by</p>
-                    <h4>⚡ Anuj Rana</h4>
+                    <div className="staff-form-row">
+                        <input
+                            type="text"
+                            placeholder="Teacher Name"
+                            value={add}
+                            onChange={(e) => setAdd(e.target.value)}
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Subject"
+                            value={subject}
+                            onChange={(e) => setSubject(e.target.value)}
+                        />
+
+                        <button
+                            className={edit ? "staff-save-btn" : "staff-add-btn"}
+                            onClick={edit ? handleEdit : handleAdd}
+                        >
+                            {edit ? "Save Changes" : "+ Add Staff"}
+                        </button>
+
+                        {edit && (
+                            <button
+                                className="staff-cancel-btn"
+                                onClick={() => {
+                                    setEdit(null);
+                                    setAdd("");
+                                    setSubject("");
+                                }}
+                            >
+                                Cancel
+                            </button>
+                        )}
+                    </div>
                 </div>
 
-                <button onClick={onLogout}>
-                    ↪ Log Out
-                </button>
             </div>
-        </aside>
+
+            <div className="staff-table-panel">
+
+                <div className="staff-table-heading">
+                    <div>
+                        <h3>List of Teachers</h3>
+                        <p>All registered teaching staff members</p>
+                    </div>
+
+                    <span>{filteredStaff.length} Records</span>
+                </div>
+
+                <div className="staff-table-wrapper">
+                    <table className="staff-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Teacher Name</th>
+                                <th>Subject</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {filteredStaff.length > 0 ? (
+                                filteredStaff.map((teacher, index) => (
+                                    <tr key={teacher.id}>
+                                        <td>{index + 1}</td>
+
+                                        <td>
+                                            <div className="teacher-name">
+                                                <span className="teacher-avatar">
+                                                    👤
+                                                </span>
+                                                {teacher.name}
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <span className="subject-badge">
+                                                {teacher.subject}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <div className="staff-actions">
+                                                <button
+                                                    className="staff-edit-btn"
+                                                    onClick={() => {
+                                                        setAdd(teacher.name);
+                                                        setSubject(teacher.subject);
+                                                        setEdit(teacher.id);
+                                                    }}
+                                                >
+                                                    Edit
+                                                </button>
+
+                                                <button
+                                                    className="staff-delete-btn"
+                                                    onClick={() => handleDelete(teacher.id)}
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan="4" className="staff-empty">
+                                        No staff members found.
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
     );
 }
 
-export default Sidebar;
+export default StaffList;

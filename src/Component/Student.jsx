@@ -1,375 +1,297 @@
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import "./Student.css";
 
 function Student() {
-  const [students, setStudent] = useState([]);
-  const [naam, setNaam] = useState("");
-  const [editId, setEditId] = useState(null);
-  const [search, setSearch] = useState("");
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [retry, setRetry] = useState(0);
+    const [students, setStudents] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    setLoading(true);
-    setError("");
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [searchText, setSearchText] = useState("");
+    const [editId, setEditId] = useState(null);
 
-    fetch("https://randomuser.me/api/?results=10&nat=in")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to load students");
+    useEffect(() => {
+        fetch("https://randomuser.me/api/?results=10&nat=in")
+            .then((response) => response.json())
+            .then((data) => {
+                const studentData = data.results.map((user) => ({
+                    id: user.login.uuid,
+                    name: `${user.name.first} ${user.name.last}`,
+                    email: user.email,
+                    isPresent: false
+                }));
+
+                setStudents(studentData);
+            })
+            .catch((error) => {
+                console.error("Student API Error:", error);
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    }, []);
+
+    function handleAdd() {
+        if (!name.trim() || !email.trim()) {
+            alert("Please enter student name and email.");
+            return;
         }
-        return res.json();
-      })
-      .then((data) => {
-        const list = data.results.map((s) => ({
-          ...s,
-          id: s.login.uuid,
-          isPresent: false
-        }));
 
-        setStudent(list);
-      })
-      .catch(() => {
-        setError("Students could not be loaded. Please check your internet connection.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [retry]);
+        const newStudent = {
+            id: Date.now().toString(),
+            name: name.trim(),
+            email: email.trim(),
+            isPresent: false
+        };
 
-  function markAttendance(id, value) {
-    const update = students.map((s) => {
-      if (s.login.uuid === id) {
-        return { ...s, isPresent: value };
-      }
-      return s;
-    });
+        setStudents((prev) => [newStudent, ...prev]);
+        setName("");
+        setEmail("");
+    }
 
-    setStudent(update);
-  }
-
-  function getStatus(s) {
-    return s.isPresent ? "Present" : "Absent";
-  }
-
-  function addStudent(newName, newEmail) {
-    if (!newName.trim()) return;
-
-    const finalEmail = newEmail.trim() ||
-      `${newName.trim().toLowerCase().replace(/\s+/g, ".")}@school.com`;
-
-    const newStudent = {
-      login: { uuid: Date.now().toString() },
-      name: { first: newName.trim(), last: "" },
-      email: finalEmail,
-      isPresent: false
-    };
-
-    setStudent([newStudent, ...students]);
-    setError("");
-  }
-
-  function editStudent(id, newName, newEmail) {
-    if (!newName.trim()) return;
-
-    setStudent(
-      students.map((s) => {
-        if (s.login.uuid === id) {
-          return {
-            ...s,
-            name: { ...s.name, first: newName.trim() },
-            email: newEmail.trim() || s.email
-          };
+    function handleEdit() {
+        if (!name.trim() || !email.trim()) {
+            alert("Please enter student name and email.");
+            return;
         }
-        return s;
-      })
+
+        setStudents((prev) =>
+            prev.map((student) =>
+                student.id === editId
+                    ? { ...student, name: name.trim(), email: email.trim() }
+                    : student
+            )
+        );
+
+        setName("");
+        setEmail("");
+        setEditId(null);
+    }
+
+    function handleDelete(id) {
+        setStudents((prev) =>
+            prev.filter((student) => student.id !== id)
+        );
+    }
+
+    function handleAttendance(id, status) {
+        setStudents((prev) =>
+            prev.map((student) =>
+                student.id === id
+                    ? { ...student, isPresent: status }
+                    : student
+            )
+        );
+    }
+
+    const filteredStudents = students.filter((student) =>
+        student.name.toLowerCase().includes(searchText.toLowerCase())
     );
-  }
 
-  function handleDelete(id) {
-    setStudent(students.filter((s) => s.login.uuid !== id));
+    const presentCount = students.filter(
+        (student) => student.isPresent
+    ).length;
 
-    if (editId === id) {
-      setNaam("");
-      setEmail("");
-      setEditId(null);
-    }
-  }
+    const absentCount = students.length - presentCount;
 
-  function handleSubmit() {
-    if (!naam.trim()) return;
+    return (
+        <div className="student-page">
 
-    if (editId !== null) {
-      editStudent(editId, naam, email);
-    } else {
-      addStudent(naam, email);
-    }
+            <div className="student-heading">
+                <div>
+                    <span>STUDENT MANAGEMENT</span>
+                    <h1>Students</h1>
+                    <p>Manage student records and daily attendance.</p>
+                </div>
 
-    setNaam("");
-    setEmail("");
-    setEditId(null);
-  }
+                <div className="student-total">
+                    <span>Total Students</span>
+                    <strong>{students.length}</strong>
+                </div>
+            </div>
 
-  function handleEdit(student) {
-    setNaam(student.name.first);
-    setEmail(student.email);
-    setEditId(student.login.uuid);
-  }
+            <div className="student-stats">
+                <div className="student-stat-card">
+                    <span>🎓</span>
+                    <div>
+                        <p>Total Students</p>
+                        <h2>{students.length}</h2>
+                    </div>
+                </div>
 
-  function handleCancel() {
-    setNaam("");
-    setEmail("");
-    setEditId(null);
-  }
+                <div className="student-stat-card present">
+                    <span>✅</span>
+                    <div>
+                        <p>Present Today</p>
+                        <h2>{presentCount}</h2>
+                    </div>
+                </div>
 
-  const filteredStudents = students.filter((s) =>
-    `${s.name.first} ${s.name.last || ""} ${s.email}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+                <div className="student-stat-card absent">
+                    <span>📋</span>
+                    <div>
+                        <p>Absent Today</p>
+                        <h2>{absentCount}</h2>
+                    </div>
+                </div>
+            </div>
 
-  const presentCount = students.filter((s) => s.isPresent === true).length;
-  const absentCount = students.length - presentCount;
+            <div className="student-form-panel">
+                <h3>{editId ? "Edit Student" : "Add New Student"}</h3>
 
-  const attendancePercentage = students.length > 0
-    ? Math.round((presentCount / students.length) * 100)
-    : 0;
+                <div className="student-form">
+                    <input
+                        type="text"
+                        placeholder="Student Name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                    />
 
-  return (
-    <div className="student-page">
+                    <input
+                        type="email"
+                        placeholder="Student Email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
 
-      <div className="student-header">
-        <div>
-          <span className="student-label">STUDENT MANAGEMENT</span>
-          <h2>Student Management</h2>
-          <p>Manage student records and daily attendance</p>
-        </div>
-
-        <div className="student-total-badge">
-          <span>Total Students</span>
-          <strong>{students.length}</strong>
-        </div>
-      </div>
-
-      <div className="student-stats">
-
-        <div className="student-stat-card total-stat">
-          <div>
-            <p>Total Students</p>
-            <h3>{students.length}</h3>
-          </div>
-          <span>🎓</span>
-        </div>
-
-        <div className="student-stat-card present-stat">
-          <div>
-            <p>Present Today</p>
-            <h3>{presentCount}</h3>
-          </div>
-          <span>✅</span>
-        </div>
-
-        <div className="student-stat-card absent-stat">
-          <div>
-            <p>Absent Today</p>
-            <h3>{absentCount}</h3>
-          </div>
-          <span>📋</span>
-        </div>
-
-        <div className="student-stat-card percentage-stat">
-          <div>
-            <p>Attendance</p>
-            <h3>{attendancePercentage}%</h3>
-          </div>
-          <span>📊</span>
-        </div>
-
-      </div>
-
-      <div className="student-form-panel">
-        <div className="student-panel-heading">
-          <div>
-            <h3>{editId !== null ? "Edit Student" : "Add New Student"}</h3>
-            <p>Enter student details below</p>
-          </div>
-          <span>👨‍🎓</span>
-        </div>
-
-        <div className="student-form">
-          <div className="student-input-group">
-            <label>Student Name</label>
-            <input
-              type="text"
-              placeholder="Enter student name"
-              value={naam}
-              onChange={(e) => setNaam(e.target.value)}
-            />
-          </div>
-
-          <div className="student-input-group">
-            <label>Email Address</label>
-            <input
-              type="text"
-              placeholder="Enter email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-
-          <div className="student-form-buttons">
-            <button
-              className="student-submit-btn"
-              onClick={handleSubmit}
-            >
-              {editId !== null ? "Save Changes" : "+ Add Student"}
-            </button>
-
-            {editId !== null && (
-              <button
-                className="student-cancel-btn"
-                onClick={handleCancel}
-              >
-                Cancel
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="student-list-panel">
-
-        <div className="student-list-heading">
-          <div>
-            <h3>Student Records</h3>
-            <p>View and manage all student information</p>
-          </div>
-
-          <span>{filteredStudents.length} Records</span>
-        </div>
-
-        <div className="student-search-box">
-          <span>🔍</span>
-          <input
-            type="text"
-            placeholder="Search by student name or email..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-
-        <div className="student-table-wrapper">
-          <table className="student-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Student</th>
-                <th>Email</th>
-                <th>Status</th>
-                <th>Attendance</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {loading ? (
-                <tr>
-                  <td colSpan="6" className="student-message">
-                    Loading students...
-                  </td>
-                </tr>
-              ) : error && students.length === 0 ? (
-                <tr>
-                  <td colSpan="6" className="student-message">
-                    <p>{error}</p>
-                    <button onClick={() => setRetry(retry + 1)}>
-                      Try Again
+                    <button
+                        className="student-add-btn"
+                        onClick={editId ? handleEdit : handleAdd}
+                    >
+                        {editId ? "Save Changes" : "+ Add Student"}
                     </button>
-                  </td>
-                </tr>
-              ) : filteredStudents.length > 0 ? (
-                filteredStudents.map((student, index) => (
-                  <tr key={student.login.uuid}>
-                    <td>{index + 1}</td>
 
-                    <td>
-                      <div className="student-name-cell">
-                        <span className="student-avatar">
-                          {student.name.first.charAt(0).toUpperCase()}
-                        </span>
-
-                        <div>
-                          <strong>
-                            {student.name.first} {student.name.last}
-                          </strong>
-                          <small>Student</small>
-                        </div>
-                      </div>
-                    </td>
-
-                    <td>{student.email}</td>
-
-                    <td>
-                      <span className={`student-status ${student.isPresent ? "status-present" : "status-absent"}`}>
-                        {getStatus(student)}
-                      </span>
-                    </td>
-
-                    <td>
-                      <div className="attendance-buttons">
+                    {editId && (
                         <button
-                          className="mark-present"
-                          onClick={() => markAttendance(student.login.uuid, true)}
+                            className="student-cancel-btn"
+                            onClick={() => {
+                                setEditId(null);
+                                setName("");
+                                setEmail("");
+                            }}
                         >
-                          P
+                            Cancel
                         </button>
+                    )}
+                </div>
+            </div>
 
-                        <button
-                          className="mark-absent"
-                          onClick={() => markAttendance(student.login.uuid, false)}
-                        >
-                          A
-                        </button>
-                      </div>
-                    </td>
+            <div className="student-list-panel">
+                <div className="student-list-heading">
+                    <div>
+                        <h3>Student Records</h3>
+                        <p>View and manage all students</p>
+                    </div>
 
-                    <td>
-                      <div className="student-actions">
-                        <button
-                          className="student-edit-btn"
-                          onClick={() => handleEdit(student)}
-                        >
-                          Edit
-                        </button>
+                    <input
+                        type="text"
+                        placeholder="Search student..."
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                    />
+                </div>
 
-                        <button
-                          className="student-delete-btn"
-                          onClick={() => handleDelete(student.login.uuid)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="6" className="student-message">
-                    No students found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                <div className="student-table-wrapper">
+                    <table className="student-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Student</th>
+                                <th>Email</th>
+                                <th>Attendance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {loading ? (
+                                <tr>
+                                    <td colSpan="5" className="student-empty">
+                                        Loading students...
+                                    </td>
+                                </tr>
+                            ) : filteredStudents.length > 0 ? (
+                                filteredStudents.map((student, index) => (
+                                    <tr key={student.id}>
+                                        <td>{index + 1}</td>
+
+                                        <td>
+                                            <div className="student-name">
+                                                <span>👤</span>
+                                                {student.name}
+                                            </div>
+                                        </td>
+
+                                        <td>{student.email}</td>
+
+                                        <td>
+                                            <div className="attendance-actions">
+                                                <button
+                                                    className={
+                                                        student.isPresent
+                                                            ? "attendance-present active"
+                                                            : "attendance-present"
+                                                    }
+                                                    onClick={() =>
+                                                        handleAttendance(student.id, true)
+                                                    }
+                                                >
+                                                    Present
+                                                </button>
+
+                                                <button
+                                                    className={
+                                                        !student.isPresent
+                                                            ? "attendance-absent active"
+                                                            : "attendance-absent"
+                                                    }
+                                                    onClick={() =>
+                                                        handleAttendance(student.id, false)
+                                                    }
+                                                >
+                                                    Absent
+                                                </button>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div className="student-actions">
+                                                <button
+                                                    className="student-edit-btn"
+                                                    onClick={() => {
+                                                        setEditId(student.id);
+                                                        setName(student.name);
+                                                        setEmail(student.email);
+                                                    }}
+                                                >
+                                                    Edit
+                                                </button>
+
+                                                <button
+                                                    className="student-delete-btn"
+                                                    onClick={() => handleDelete(student.id)}
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan="5" className="student-empty">
+                                        No students found.
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
-
-      </div>
-
-    </div>
-  );
+    );
 }
 
 export default Student;
