@@ -1,190 +1,279 @@
-import React, { useState } from 'react'
 
-function Reports({ totalSalary = "90000", AveregeSalary = "30000", HightstSalary = "40000" }) {
-    const [isOpen, setIsOpen] = useState(false)
-    const [tName, setTName] = useState("")
-    const [tSalary, setTSalary] = useState("")
-    const [tStudent, setTStudent] = useState("")
+import React, { useState } from "react";
+import "./Reports.css";
 
+function Reports() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [tName, setTName] = useState("");
+    const [tSalary, setTSalary] = useState("");
+    const [tStudent, setTStudent] = useState("");
+    const [searchText, setSearchText] = useState("");
 
     const [teachers, setTeacher] = useState([
         { id: 1, name: "Amit Tiyagi", subject: "Maths", students: 12, salary: 40000, efficiency: 0.5 },
         { id: 2, name: "Neha Singh", subject: "Hindi", students: 15, salary: 30000, efficiency: 0.5 },
-        { id: 3, name: "Raj Sir", subject: "Biology", students: 8, salary: 20000, efficiency: 0.4 },
-    ])
+        { id: 3, name: "Raj Sir", subject: "Biology", students: 8, salary: 20000, efficiency: 0.4 }
+    ]);
 
     function handleAddReport() {
-        if (!tName.trim()) return;
-        const newTeacher = { id: Date.now(), name: tName, salary: tSalary, students: tStudent, subject: "Genral", efficiency: 0.5 };
+        if (!tName.trim() || !tSalary || tStudent === "") return;
+
+        if (Number(tSalary) <= 0 || Number(tStudent) < 0) return;
+
+        const newTeacher = {
+            id: Date.now(),
+            name: tName.trim(),
+            salary: Number(tSalary),
+            students: Number(tStudent),
+            subject: "General",
+            efficiency: 0.5
+        };
 
         setTeacher([newTeacher, ...teachers]);
+
         setIsOpen(false);
         setTName("");
         setTStudent("");
         setTSalary("");
-    };
+    }
+
+    function handleClose() {
+        setIsOpen(false);
+        setTName("");
+        setTStudent("");
+        setTSalary("");
+    }
+
+    const totalSalary = teachers.reduce(
+        (total, teacher) => total + Number(teacher.salary),
+        0
+    );
+
+    const averageSalary = teachers.length > 0
+        ? Math.round(totalSalary / teachers.length)
+        : 0;
+
+    const highestSalary = teachers.length > 0
+        ? Math.max(...teachers.map((teacher) => Number(teacher.salary)))
+        : 0;
+
+    const totalStudents = teachers.reduce(
+        (total, teacher) => total + Number(teacher.students),
+        0
+    );
+
+    const filteredTeachers = teachers.filter((teacher) =>
+        `${teacher.name} ${teacher.subject}`
+            .toLowerCase()
+            .includes(searchText.toLowerCase())
+    );
+
     return (
-        <div style={{ padding: 30, minHeight: "100vh", fontFamily: "Arial" }}>
-            <div style={{ marginBottom: 30 }}>
-                <h1 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", fontSize: 32, margin: 0, color: "#111", backgroundColor: "", color: "white", fontWeight: "bold" }}>Teachers Salaries
-                    <button style={{
-                        backgroundColor: "#1e293b",
-                        color: "#60a5fa",
-                        border: "1px solid #3b82f6",
-                        padding: "8px 16px",
-                        marginLeft: "30vw", marginBottom: "12px",
-                        borderRadius: "8px",
-                        fontSize: "13px",
-                        fontWeight: "bold",
-                        cursor: "pointer",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        boxShadow: "0 2px 4px rgba(0,0,0,0.2)"
-                    }} onClick={() => setIsOpen(true)}>Export</button>
-                </h1>
+        <div className="reports-page">
 
-                <h2 style={{ fontSize: 16, backgroundColor: "white", fontWeight: "normal", background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", color: "white", marginTop: 5 }}>
-                    Calculate And Manage Teacher Compensation
-                </h2>
+            <div className="reports-header">
+                <div>
+                    <span className="reports-label">FINANCIAL REPORTS</span>
+                    <h2>Teachers Salaries</h2>
+                    <p>Calculate and manage teacher compensation</p>
+                </div>
+
+                <button
+                    className="report-add-btn"
+                    onClick={() => setIsOpen(true)}
+                >
+                    + Add Salary Record
+                </button>
             </div>
 
-            <div style={{ display: "flex", gap: 20 }}>
+            <div className="reports-stats">
 
-                <div style={{ flex: 1, border: "1px solid #ddd", borderRadius: 10, padding: 20 }}>
-                    <h3 style={{ margin: 0, fontSize: 16, color: "white" }}>Total Salary</h3>
-                    <p style={{ fontSize: 30, fontWeight: "bold", margin: "10px 0 5px 0", color: "white" }}>{totalSalary}</p>
-                    <span style={{ fontSize: 14, color: "#aaa" }}>Monthly payroll</span>
+                <div className="report-stat-card total-salary">
+                    <div>
+                        <p>Total Salary</p>
+                        <h3>₹{totalSalary.toLocaleString("en-IN")}</h3>
+                        <span>Monthly payroll</span>
+                    </div>
+                    <div className="report-stat-icon">💰</div>
                 </div>
 
-                <div style={{ flex: 1, border: "1px solid #ddd", borderRadius: 10, padding: 20 }}>
-                    <h3 style={{ margin: 0, fontSize: 16, color: "white" }}>Average Salary</h3>
-                    <p style={{ fontSize: 30, fontWeight: "bold", margin: "10px 0 5px 0", color: "white" }}>{AveregeSalary}</p>
-                    <span style={{ fontSize: 14, color: "#aaa" }}>Per teacher</span>
+                <div className="report-stat-card average-salary">
+                    <div>
+                        <p>Average Salary</p>
+                        <h3>₹{averageSalary.toLocaleString("en-IN")}</h3>
+                        <span>Per teacher</span>
+                    </div>
+                    <div className="report-stat-icon">📊</div>
                 </div>
 
-                <div style={{ flex: 1, border: "1px solid #ddd", borderRadius: 10, padding: 20 }}>
-                    <h3 style={{ margin: 0, fontSize: 16, color: "white" }}>Highest Salary</h3>
-                    <p style={{ fontSize: 30, fontWeight: "bold", margin: "10px 0 5px 0", color: "white" }}>{HightstSalary}</p>
-                    <span style={{ fontSize: 14, color: "#aaa" }}>Top earner</span>
+                <div className="report-stat-card highest-salary">
+                    <div>
+                        <p>Highest Salary</p>
+                        <h3>₹{highestSalary.toLocaleString("en-IN")}</h3>
+                        <span>Top earner</span>
+                    </div>
+                    <div className="report-stat-icon">🏆</div>
                 </div>
 
             </div>
 
-            <br />
-            <div style={{ border: "2px solid #d1d5db", color: "black", padding: 20 }}>
-                <h2 style={{ background: "linear-gradient(135deg, #0f172a 0%, #020617 100%)", margin: "0 0 20px 0", color: "white" }}>Teacher Salary Detail</h2>
-                {teachers.map((teacher) => (
-                    <div
-                        key={teacher.id}
-                        style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            border: "1px solid #ddd",
-                            borderRadius: 10,
-                            padding: 20,
-                            marginBottom: 15,
-                        }}
-                    >
-                        <div style={{ display: "flex", alignItems: "center", gap: 15 }}>
-                            <div
-                                style={{
-                                    width: 56,
-                                    height: 56,
-                                    borderRadius: "50%",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    fontSize: 24,
-                                }}
-                            >
-                                👨‍🏫
+            <div className="reports-overview">
+                <div>
+                    <span>Total Teachers</span>
+                    <strong>{teachers.length}</strong>
+                </div>
+
+                <div>
+                    <span>Total Students</span>
+                    <strong>{totalStudents}</strong>
+                </div>
+
+                <div>
+                    <span>Monthly Payroll</span>
+                    <strong>₹{totalSalary.toLocaleString("en-IN")}</strong>
+                </div>
+            </div>
+
+            <div className="teacher-report-panel">
+
+                <div className="teacher-report-heading">
+                    <div>
+                        <h3>Teacher Salary Details</h3>
+                        <p>Complete teacher compensation records</p>
+                    </div>
+
+                    <span>{filteredTeachers.length} Records</span>
+                </div>
+
+                <div className="teacher-search">
+                    <span>🔍</span>
+                    <input
+                        type="text"
+                        placeholder="Search teacher name or subject..."
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                    />
+                </div>
+
+                <div className="teacher-report-list">
+
+                    {filteredTeachers.length > 0 ? (
+                        filteredTeachers.map((teacher) => (
+                            <div className="teacher-report-card" key={teacher.id}>
+
+                                <div className="teacher-report-left">
+                                    <div className="teacher-report-avatar">
+                                        👨‍🏫
+                                    </div>
+
+                                    <div className="teacher-report-info">
+                                        <h3>{teacher.name}</h3>
+                                        <p>{teacher.subject} Teacher</p>
+                                        <span>{teacher.students} Students</span>
+                                    </div>
+                                </div>
+
+                                <div className="teacher-report-right">
+                                    <h3>
+                                        ₹{Number(teacher.salary).toLocaleString("en-IN")}
+                                    </h3>
+
+                                    <p>Per Month</p>
+
+                                    <span className="efficiency-badge">
+                                        {Math.round(teacher.efficiency * 100)}% Efficiency
+                                    </span>
+                                </div>
+
                             </div>
+                        ))
+                    ) : (
+                        <div className="reports-empty">
+                            No teacher records found.
+                        </div>
+                    )}
 
+                </div>
+
+            </div>
+
+            {isOpen && (
+                <div className="report-modal-overlay">
+                    <div className="report-modal">
+
+                        <div className="modal-heading">
                             <div>
-                                <h3 style={{ margin: 0, fontSize: 20, color: "white" }}>{teacher.name}</h3>
-                                <p style={{ margin: "4px 0", color: "#ddd", fontSize: 17 }}>{teacher.subject}</p>
-                                <span style={{ color: "#aaa", fontSize: 14 }}>{teacher.students} students</span>
+                                <h3>Add Salary Record</h3>
+                                <p>Enter new teacher salary details</p>
                             </div>
+
+                            <button
+                                className="modal-close-btn"
+                                onClick={handleClose}
+                            >
+                                ×
+                            </button>
                         </div>
 
+                        <div className="modal-form">
 
-                        <div style={{ textAlign: "right" }}>
-                            <h3 style={{ margin: 0, fontSize: 22, color: "white" }}>{teacher.salary}</h3>
-                            <p style={{ margin: "4px 0 8px 0", color: "#ddd" }}>per month</p>
-                            <span
-                                style={{
-                                    border: "1px solid #ddd",
-                                    borderRadius: 20,
-                                    padding: "3px 12px",
-                                    fontSize: 14,
-                                    fontWeight: "bold",
-                                    color: "white",
-                                }}
-                            >
-                                {teacher.efficiency} efficiency
-                            </span>
+                            <div className="modal-input-group">
+                                <label>Teacher Name</label>
+                                <input
+                                    type="text"
+                                    placeholder="Enter teacher name"
+                                    value={tName}
+                                    onChange={(e) => setTName(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="modal-input-group">
+                                <label>Monthly Salary (₹)</label>
+                                <input
+                                    type="number"
+                                    min="1"
+                                    placeholder="Enter salary"
+                                    value={tSalary}
+                                    onChange={(e) => setTSalary(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="modal-input-group">
+                                <label>Students Count</label>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    step="1"
+                                    placeholder="Enter students count"
+                                    value={tStudent}
+                                    onChange={(e) => setTStudent(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="modal-buttons">
+                                <button
+                                    className="modal-cancel-btn"
+                                    onClick={handleClose}
+                                >
+                                    Cancel
+                                </button>
+
+                                <button
+                                    className="modal-save-btn"
+                                    onClick={handleAddReport}
+                                >
+                                    Save Record
+                                </button>
+                            </div>
+
                         </div>
 
                     </div>
-                ))}
-            </div>
-            {isOpen && (
-                <div style={{
-                    position: "fixed",
-                    top: 0,
-                    left: 0,
-                    width: "100vw",
-                    height: "100vh",
-                    background: "rgba(0, 0, 0, 0.7)",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    zIndex: 1000
-                }}>
-                    {<div style={{ background: "#1f2937", padding: "16px", borderRadius: "10px", width: "280px", color: "white", border: "1px solid #374151" }}>
-                        <h3 style={{ margin: "0 0 12px 0", fontSize: "16px", textAlign: "center" }}>Add Salary Record</h3>
-                        <input
-                            style={{ width: "100%", padding: "6px 10px", marginBottom: "8px", borderRadius: "6px", border: "1px solid gray", color: "black", background: "white", outline: "none", fontSize: "13px", boxSizing: "border-box" }}
-                            placeholder="Teacher Name"
-                            value={tName}
-                            onChange={(e) => setTName(e.target.value)}
-                        />
-                        <input
-                            style={{ width: "100%", padding: "6px 10px", marginBottom: "8px", borderRadius: "6px", border: "1px solid gray", color: "black", background: "white", outline: "none", fontSize: "13px", boxSizing: "border-box" }}
-                            placeholder="Salary (e.g. 40000)"
-                            type="number"
-                            value={tSalary}
-                            onChange={(e) => setTSalary(e.target.value)}
-                        />
-                        <input
-                            style={{ width: "100%", padding: "6px 10px", marginBottom: "12px", borderRadius: "6px", border: "1px solid gray", color: "black", background: "white", outline: "none", fontSize: "13px", boxSizing: "border-box" }}
-                            placeholder="Students Count"
-                            type="number"
-                            value={tStudent}
-                            onChange={(e) => setTStudent(e.target.value)}
-                        />
-                        <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
-                            <button
-                                onClick={() => setIsOpen(false)}
-                                style={{ background: "#4b5563", color: "white", padding: "5px 12px", borderRadius: "4px", border: "none", cursor: "pointer", fontSize: "12px" }}
-                            >
-                                Cancel
-                            </button>
-
-                            <button
-                                onClick={handleAddReport}
-                                style={{ background: "#16a34a", color: "white", padding: "5px 14px", borderRadius: "4px", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: "bold" }}
-                            >
-                                Save
-                            </button>
-                        </div>
-                    </div>}
                 </div>
             )}
+
         </div>
-    )
+    );
 }
 
-export default Reports
+export default Reports;
