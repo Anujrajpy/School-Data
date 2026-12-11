@@ -1,54 +1,126 @@
-import React, { useState } from 'react'
+
+import React, { useState } from "react";
+import "./Login.css";
 
 function Login({ onLogin }) {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
-  const [role, setRole] = useState("")
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [role, setRole] = useState("");
+    const [error, setError] = useState("");
 
+    function handleSubmit(e) {
+        e.preventDefault();
+        setError("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setError("");
-    if (role === "Admin" && email === "admin@gmail.com" && password === "000000") {
-      onLogin(role);
-    } else if (role === "Student" && email === "student@gmail.com" && password === "111111") {
-      onLogin(role);
-    } else if (role === "Teacher" && email === "teacher@gmail.com" && password === "222222") {
-      onLogin(role);
-    } else {
-      setError("Email Rong!");
+        if (
+            role === "Admin" &&
+            email === "admin@gmail.com" &&
+            password === "000000"
+        ) {
+            onLogin(role);
+        }
+        else if (
+            role === "Student" &&
+            email === "student@gmail.com" &&
+            password === "111111"
+        ) {
+            onLogin(role);
+        }
+        else if (
+            role === "Teacher" &&
+            email === "teacher@gmail.com" &&
+            password === "222222"
+        ) {
+            onLogin(role);
+        }
+        else {
+            setError("Invalid email, password or role!");
+        }
     }
-  }
-  return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100vh", alignItems: "center", justifyContent: "center", backgroundColor: "black", color: "white", overflow: "hidden" }} >
-      <h2 style={{ fontSize: "60px", marginBottom: "30px", fontWeight: "bold" }}>
-        Login
-      </h2>
-      {error && (
-        <p style={{ color: "#ef4444", fontSize: "12px", marginBottom: "12px", textAlign: "center", backgroundColor: "#fef2f2", padding: "6px", borderRadius: "4px" }}>{error}</p>
-      )}
 
-      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <input value={email} onChange={(e) => setEmail(e.target.value)} style={{ color: "white", borderRadius: "16px", display: "flex", flex: 1, padding: "14px", paddingLeft: "16px", fontSize: "18px", width: "300px" }} type="text" placeholder="Email.admin@school.com" />
+    return (
+        <div className="login-page">
 
-        <input value={password} onChange={(e) => { setPassword(e.target.value) }} style={{ color: "white", borderRadius: "9999px", padding: "14px", paddingLeft: "16px", fontSize: "18px", width: "300px" }} type="Password" placeholder="012345" />
+            <div className="login-box">
 
-        <select value={role} onChange={(s) => setRole(s.target.value)} style={{ color: "black", backgroundColor: "white", padding: "8px", borderRadius: "24px", width: "100", outline: "none" }}>
-          <option value="" disabled>...Select...</option>
-          <option value="Admin">Admin</option>
-          <option value="Teacher">Teacher</option>
-          <option value="Student">Student</option>
-        </select>
+                <div className="login-logo">
+                    🎓
+                </div>
 
-        <button
-          style={{ backgroundColor: "#eff6ff", color: "black", borderLeft: "4px solid", borderRadius: "16px", paddingTop: "4px", paddingBottom: "4px", margin: "12px" }}
-          onMouseEnter={(e) => { e.target.style.backgroundColor = "#60a5fa" }}
-          onMouseLeave={(e) => { e.target.style.backgroundColor = "#eff6ff" }}
-          type="submit ">Login</button>
-      </form>
-    </div>
-  )
+                <h1>EduCRM</h1>
+                <p className="login-subtitle">
+                    School Management System
+                </p>
+
+                <div className="login-heading">
+                    <h2>Welcome Back!</h2>
+                    <p>Please login to your account</p>
+                </div>
+
+                {error && (
+                    <div className="login-error">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit}>
+
+                    <div className="login-input-group">
+                        <label>Email Address</label>
+
+                        <input
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
+
+                    <div className="login-input-group">
+                        <label>Password</label>
+
+                        <input
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+
+                    <div className="login-input-group">
+                        <label>Select Role</label>
+
+                        <select
+                            value={role}
+                            onChange={(e) => setRole(e.target.value)}
+                            required
+                        >
+                            <option value="" disabled>
+                                Select your role
+                            </option>
+
+                            <option value="Admin">Admin</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Student">Student</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" className="login-button">
+                        Login to Dashboard
+                    </button>
+
+                </form>
+
+                <div className="login-footer">
+                    © 2026 EduCRM. All Rights Reserved.
+                </div>
+
+            </div>
+
+        </div>
+    );
 }
 
-export default Login
+export default Login;
