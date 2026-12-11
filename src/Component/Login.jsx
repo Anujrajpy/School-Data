@@ -49,7 +49,7 @@ function Login({ onLogin }) {
         <h1>EduCRM</h1>
 
         <p className="login-subtitle">
-          School Management System
+          School Management 
         </p>
 
         <div className="login-heading">
