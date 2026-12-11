@@ -28,6 +28,7 @@ body {
     color: #ffffff;
 }
 
+/* Right Side Content */
 .app-content {
     display: flex;
     flex: 1;
@@ -37,15 +38,35 @@ body {
     height: 100%;
     padding: 20px;
     gap: 15px;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
+/* Main Content */
 .app-main {
     flex: 1;
     width: 100%;
     min-width: 0;
     min-height: 0;
-    overflow: hidden;
+    overflow: visible;
+}
+
+/* Scrollbar */
+.app-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.app-content::-webkit-scrollbar-track {
+    background: #0b1329;
+}
+
+.app-content::-webkit-scrollbar-thumb {
+    background: #344563;
+    border-radius: 10px;
+}
+
+.app-content::-webkit-scrollbar-thumb:hover {
+    background: #4b6388;
 }
 
 /* Tablet */
@@ -60,17 +81,20 @@ body {
 @media (max-width: 768px) {
     .app-container {
         flex-direction: column;
+        overflow: hidden;
     }
 
     .app-content {
         width: 100%;
-        height: auto;
+        height: 0;
         flex: 1;
+        min-height: 0;
         padding: 12px;
         gap: 10px;
     }
 }
 
+/* Small Mobile */
 @media (max-width: 480px) {
     .app-content {
         padding: 8px;
