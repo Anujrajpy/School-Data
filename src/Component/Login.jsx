@@ -41,27 +41,57 @@ function Login({ onLogin }) {
       <div className="login-left">
 
         <div className="brand-logo">
+          <div className="brand-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect
+                x="3"
+                y="3"
+                width="42"
+                height="42"
+                rx="12"
+                fill="url(#logoGradient)"
+              />
+              <path
+                d="M14 14H34V19H20V23H31V28H20V35H14V14Z"
+                fill="white"
+              />
+              <defs>
+                <linearGradient
+                  id="logoGradient"
+                  x1="3"
+                  y1="3"
+                  x2="45"
+                  y2="45"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stopColor="#35B6FF" />
+                  <stop offset="1" stopColor="#0879ED" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
           <h1>Fresher CRM</h1>
         </div>
 
         <div className="hero-content">
 
           <h2>
-            Manage smarter. Connect better. Grow faster.
+           🖥️ Manage smarter. Connect better. Grow faster.
           </h2>
 
           <div className="feature-list">
 
             <div className="feature-item">
-              <p>Smart Management</p>
+              <p>⚙️ Smart Management</p>
             </div>
 
             <div className="feature-item">
-              <p>Business Analytics</p>
+              <p>📊 Business Analytics</p>
             </div>
 
             <div className="feature-item">
-              <p>Secure Platform</p>
+              <p>🛡️ Secure Platform</p>
             </div>
 
           </div>
